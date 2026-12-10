@@ -1,28 +1,156 @@
 {
   "kind": "usecase",
   "nodes": [
-    {"id": "sys", "kind": "boundary", "label": "Ứng dụng di động (app)", "x": 225, "y": 20, "w": 750, "h": 880},
-    {"id": "nh", "kind": "actor", "label": "Nông hộ", "x": 100, "y": 420},
-    {"id": "cb", "kind": "actor", "label": "Cán bộ kỹ thuật\n(Sở NN&MT,\nKhuyến nông)", "x": 1100, "y": 420},
-    {"id": "soil", "kind": "usecase", "label": "Xem chỉ số đất\ncủa vườn", "x": 390, "y": 130},
-    {"id": "photo", "kind": "usecase", "label": "Chụp ảnh lá", "x": 390, "y": 230},
-    {"id": "alert", "kind": "usecase", "label": "Nhận cảnh báo\nvùng rễ", "x": 600, "y": 330},
-    {"id": "advice", "kind": "usecase", "label": "Xem khuyến nghị\nbón phân", "x": 600, "y": 450},
-    {"id": "shap", "kind": "usecase", "label": "Giải thích SHAP", "x": 430, "y": 570},
-    {"id": "guard", "kind": "usecase", "label": "Kiểm tra rào chắn\nnông học", "x": 770, "y": 570},
-    {"id": "diary", "kind": "usecase", "label": "Ghi nhật ký\ncanh tác", "x": 390, "y": 720},
-    {"id": "review", "kind": "usecase", "label": "Thẩm định nhật ký", "x": 810, "y": 720},
-    {"id": "comment", "kind": "usecase", "label": "Góp ý cho nông hộ", "x": 810, "y": 830}
+    {
+      "id": "sys",
+      "kind": "boundary",
+      "label": "Ứng dụng di động (app)",
+      "x": 225,
+      "y": 20,
+      "w": 750,
+      "h": 880
+    },
+    {
+      "id": "nh",
+      "kind": "actor",
+      "label": "Nông hộ",
+      "x": 100,
+      "y": 420
+    },
+    {
+      "id": "cb",
+      "kind": "actor",
+      "label": "Cán bộ kỹ thuật\n(Sở NN&MT,\nKhuyến nông)",
+      "x": 1100,
+      "y": 420
+    },
+    {
+      "id": "soil",
+      "kind": "usecase",
+      "label": "Xem chỉ số đất\ncủa vườn",
+      "x": 390,
+      "y": 130
+    },
+    {
+      "id": "photo",
+      "kind": "usecase",
+      "label": "Chụp ảnh lá",
+      "x": 390,
+      "y": 230
+    },
+    {
+      "id": "alert",
+      "kind": "usecase",
+      "label": "Nhận cảnh báo\nvùng rễ",
+      "x": 600,
+      "y": 330
+    },
+    {
+      "id": "advice",
+      "kind": "usecase",
+      "label": "Xem khuyến nghị\nbón phân",
+      "x": 600,
+      "y": 450
+    },
+    {
+      "id": "shap",
+      "kind": "usecase",
+      "label": "Giải thích SHAP",
+      "x": 430,
+      "y": 570
+    },
+    {
+      "id": "guard",
+      "kind": "usecase",
+      "label": "Kiểm tra rào chắn\nnông học",
+      "x": 770,
+      "y": 570
+    },
+    {
+      "id": "diary",
+      "kind": "usecase",
+      "label": "Ghi nhật ký\ncanh tác",
+      "x": 390,
+      "y": 720
+    },
+    {
+      "id": "review",
+      "kind": "usecase",
+      "label": "Thẩm định nhật ký",
+      "x": 810,
+      "y": 720
+    },
+    {
+      "id": "comment",
+      "kind": "usecase",
+      "label": "Góp ý cho nông hộ",
+      "x": 810,
+      "y": 830
+    },
+    {
+      "id": "leaf",
+      "kind": "usecase",
+      "label": "Phân tích ảnh lá bằng AI\n(nhận diện bệnh, kế hoạch)",
+      "x": 840,
+      "y": 200
+    }
   ],
   "edges": [
-    {"from": "nh", "to": "soil", "kind": "association", "via": [[250, 130]]},
-    {"from": "nh", "to": "photo", "kind": "association"},
-    {"from": "nh", "to": "alert", "kind": "association"},
-    {"from": "nh", "to": "advice", "kind": "association"},
-    {"from": "nh", "to": "diary", "kind": "association"},
-    {"from": "cb", "to": "review", "kind": "association"},
-    {"from": "advice", "to": "shap", "kind": "include"},
-    {"from": "advice", "to": "guard", "kind": "include"},
-    {"from": "comment", "to": "review", "kind": "extend"}
+    {
+      "from": "nh",
+      "to": "soil",
+      "kind": "association",
+      "via": [
+        [
+          250,
+          130
+        ]
+      ]
+    },
+    {
+      "from": "nh",
+      "to": "photo",
+      "kind": "association"
+    },
+    {
+      "from": "nh",
+      "to": "alert",
+      "kind": "association"
+    },
+    {
+      "from": "nh",
+      "to": "advice",
+      "kind": "association"
+    },
+    {
+      "from": "nh",
+      "to": "diary",
+      "kind": "association"
+    },
+    {
+      "from": "cb",
+      "to": "review",
+      "kind": "association"
+    },
+    {
+      "from": "advice",
+      "to": "shap",
+      "kind": "include"
+    },
+    {
+      "from": "advice",
+      "to": "guard",
+      "kind": "include"
+    },
+    {
+      "from": "comment",
+      "to": "review",
+      "kind": "extend"
+    },
+    {
+      "from": "photo",
+      "to": "leaf",
+      "kind": "include"
+    }
   ]
 }

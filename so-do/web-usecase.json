@@ -1,21 +1,107 @@
 {
   "kind": "usecase",
   "nodes": [
-    {"id": "sys", "kind": "boundary", "label": "Giao diện web (máy tính)", "x": 225, "y": 20, "w": 750, "h": 680},
-    {"id": "cb", "kind": "actor", "label": "Cán bộ kỹ thuật\n(Sở NN&MT,\nKhuyến nông)", "x": 100, "y": 350},
-    {"id": "map", "kind": "usecase", "label": "Xem bản đồ\ndinh dưỡng đất", "x": 600, "y": 130},
-    {"id": "mon", "kind": "usecase", "label": "Theo dõi số đo\nquan trắc", "x": 600, "y": 230},
-    {"id": "alert", "kind": "usecase", "label": "Nhận cảnh báo\nvùng rễ", "x": 600, "y": 330},
-    {"id": "advice", "kind": "usecase", "label": "Xem khuyến nghị\nbón phân", "x": 600, "y": 450},
-    {"id": "shap", "kind": "usecase", "label": "Giải thích SHAP", "x": 430, "y": 570},
-    {"id": "guard", "kind": "usecase", "label": "Kiểm tra rào chắn\nnông học", "x": 770, "y": 570}
+    {
+      "id": "sys",
+      "kind": "boundary",
+      "label": "Giao diện web (máy tính)",
+      "x": 225,
+      "y": 20,
+      "w": 750,
+      "h": 740
+    },
+    {
+      "id": "cb",
+      "kind": "actor",
+      "label": "Cán bộ kỹ thuật\n(Sở NN&MT,\nKhuyến nông)",
+      "x": 100,
+      "y": 350
+    },
+    {
+      "id": "map",
+      "kind": "usecase",
+      "label": "Xem bản đồ\ndinh dưỡng đất",
+      "x": 600,
+      "y": 130
+    },
+    {
+      "id": "mon",
+      "kind": "usecase",
+      "label": "Theo dõi số đo\nquan trắc",
+      "x": 600,
+      "y": 230
+    },
+    {
+      "id": "alert",
+      "kind": "usecase",
+      "label": "Nhận cảnh báo\nvùng rễ",
+      "x": 600,
+      "y": 330
+    },
+    {
+      "id": "advice",
+      "kind": "usecase",
+      "label": "Xem khuyến nghị\nbón phân",
+      "x": 600,
+      "y": 450
+    },
+    {
+      "id": "shap",
+      "kind": "usecase",
+      "label": "Giải thích SHAP",
+      "x": 430,
+      "y": 570
+    },
+    {
+      "id": "guard",
+      "kind": "usecase",
+      "label": "Kiểm tra rào chắn\nnông học",
+      "x": 770,
+      "y": 570
+    },
+    {
+      "id": "sen",
+      "kind": "usecase",
+      "label": "Xem lớp ảnh vệ tinh\nSentinel-2 (kế hoạch)",
+      "x": 380,
+      "y": 660
+    }
   ],
   "edges": [
-    {"from": "cb", "to": "map", "kind": "association"},
-    {"from": "cb", "to": "mon", "kind": "association"},
-    {"from": "cb", "to": "alert", "kind": "association"},
-    {"from": "cb", "to": "advice", "kind": "association"},
-    {"from": "advice", "to": "shap", "kind": "include"},
-    {"from": "advice", "to": "guard", "kind": "include"}
+    {
+      "from": "cb",
+      "to": "map",
+      "kind": "association"
+    },
+    {
+      "from": "cb",
+      "to": "mon",
+      "kind": "association"
+    },
+    {
+      "from": "cb",
+      "to": "alert",
+      "kind": "association"
+    },
+    {
+      "from": "cb",
+      "to": "advice",
+      "kind": "association"
+    },
+    {
+      "from": "advice",
+      "to": "shap",
+      "kind": "include"
+    },
+    {
+      "from": "advice",
+      "to": "guard",
+      "kind": "include"
+    },
+    {
+      "from": "cb",
+      "to": "sen",
+      "kind": "association"
+    }
   ]
 }

@@ -1,0 +1,247 @@
+{
+  "kind": "usecase",
+  "nodes": [
+    {
+      "id": "sys",
+      "kind": "boundary",
+      "label": "Nền tảng WebGIS AIoT (giao diện máy tính)",
+      "x": 225,
+      "y": 20,
+      "w": 750,
+      "h": 830
+    },
+    {
+      "id": "qt",
+      "kind": "actor",
+      "label": "Quản trị tỉnh",
+      "x": 100,
+      "y": 300
+    },
+    {
+      "id": "kn",
+      "kind": "actor",
+      "label": "Khuyến nông",
+      "x": 1100,
+      "y": 600
+    },
+    {
+      "id": "ext",
+      "kind": "external",
+      "label": "Nguồn ảnh vệ tinh Sentinel-2",
+      "x": 100,
+      "y": 800,
+      "stereotype": "system"
+    },
+    {
+      "id": "login",
+      "kind": "usecase",
+      "label": "Đăng nhập\n(phân quyền RBAC)",
+      "x": 620,
+      "y": 110
+    },
+    {
+      "id": "map",
+      "kind": "usecase",
+      "label": "Xem bản đồ dinh dưỡng\nđất 6 lớp",
+      "x": 390,
+      "y": 170
+    },
+    {
+      "id": "unc",
+      "kind": "usecase",
+      "label": "Xem bản đồ\nđộ bất định",
+      "x": 390,
+      "y": 270
+    },
+    {
+      "id": "sen",
+      "kind": "usecase",
+      "label": "Xem lớp ảnh vệ tinh\nSentinel-2",
+      "x": 390,
+      "y": 370
+    },
+    {
+      "id": "acc",
+      "kind": "usecase",
+      "label": "Quản lý tài khoản\nvà phân quyền",
+      "x": 390,
+      "y": 470
+    },
+    {
+      "id": "exp",
+      "kind": "usecase",
+      "label": "Xuất dữ liệu nghiên cứu\n(đã ẩn danh)",
+      "x": 390,
+      "y": 570
+    },
+    {
+      "id": "grd",
+      "kind": "usecase",
+      "label": "Kiểm tra rào chắn\nnông học",
+      "x": 620,
+      "y": 270
+    },
+    {
+      "id": "adv",
+      "kind": "usecase",
+      "label": "Xem khuyến nghị liều\nbón theo cây, giai đoạn",
+      "x": 850,
+      "y": 170
+    },
+    {
+      "id": "shap",
+      "kind": "usecase",
+      "label": "Giải thích SHAP",
+      "x": 850,
+      "y": 270,
+      "ry": 29
+    },
+    {
+      "id": "mon",
+      "kind": "usecase",
+      "label": "Theo dõi chuỗi đo\nIoT đã hiệu chuẩn",
+      "x": 850,
+      "y": 380
+    },
+    {
+      "id": "al",
+      "kind": "usecase",
+      "label": "Nhận cảnh báo\nngưỡng vùng rễ",
+      "x": 850,
+      "y": 480
+    },
+    {
+      "id": "ph",
+      "kind": "usecase",
+      "label": "Nhận cảnh báo nguy cơ\nbệnh rễ hồ tiêu",
+      "x": 850,
+      "y": 580
+    },
+    {
+      "id": "cmp",
+      "kind": "usecase",
+      "label": "Đối chiếu ảnh lá\nvới số đo đất 3 tầng",
+      "x": 850,
+      "y": 680
+    },
+    {
+      "id": "lab",
+      "kind": "usecase",
+      "label": "Nhập kết quả phân tích\nlab ISO 17025",
+      "x": 850,
+      "y": 780
+    }
+  ],
+  "edges": [
+    {
+      "from": "qt",
+      "to": "login",
+      "kind": "association",
+      "via": [
+        [
+          250,
+          110
+        ]
+      ]
+    },
+    {
+      "from": "qt",
+      "to": "map",
+      "kind": "association"
+    },
+    {
+      "from": "qt",
+      "to": "unc",
+      "kind": "association"
+    },
+    {
+      "from": "qt",
+      "to": "sen",
+      "kind": "association"
+    },
+    {
+      "from": "qt",
+      "to": "acc",
+      "kind": "association"
+    },
+    {
+      "from": "qt",
+      "to": "exp",
+      "kind": "association",
+      "via": [
+        [
+          250,
+          570
+        ]
+      ]
+    },
+    {
+      "from": "kn",
+      "to": "login",
+      "kind": "association",
+      "via": [
+        [
+          1010,
+          110
+        ]
+      ]
+    },
+    {
+      "from": "kn",
+      "to": "adv",
+      "kind": "association",
+      "via": [
+        [
+          1010,
+          170
+        ]
+      ]
+    },
+    {
+      "from": "kn",
+      "to": "mon",
+      "kind": "association"
+    },
+    {
+      "from": "kn",
+      "to": "al",
+      "kind": "association"
+    },
+    {
+      "from": "kn",
+      "to": "ph",
+      "kind": "association"
+    },
+    {
+      "from": "kn",
+      "to": "cmp",
+      "kind": "association"
+    },
+    {
+      "from": "kn",
+      "to": "lab",
+      "kind": "association"
+    },
+    {
+      "from": "ext",
+      "to": "sen",
+      "kind": "association",
+      "via": [
+        [
+          250,
+          370
+        ]
+      ]
+    },
+    {
+      "from": "adv",
+      "to": "shap",
+      "kind": "include"
+    },
+    {
+      "from": "adv",
+      "to": "grd",
+      "kind": "include"
+    }
+  ]
+}

@@ -1,0 +1,138 @@
+{
+  "kind": "usecase",
+  "nodes": [
+    {
+      "id": "sys",
+      "kind": "boundary",
+      "label": "Hệ thống REMIT AIoT Lâm Đồng (web và app dùng chung API)",
+      "x": 225,
+      "y": 20,
+      "w": 750,
+      "h": 780
+    },
+    {
+      "id": "qt",
+      "kind": "actor",
+      "label": "Quản trị tỉnh",
+      "x": 100,
+      "y": 700
+    },
+    {
+      "id": "kn",
+      "kind": "actor",
+      "label": "Khuyến nông",
+      "x": 100,
+      "y": 540
+    },
+    {
+      "id": "htx",
+      "kind": "actor",
+      "label": "HTX",
+      "x": 100,
+      "y": 360
+    },
+    {
+      "id": "nh",
+      "kind": "actor",
+      "label": "Nông hộ",
+      "x": 100,
+      "y": 180
+    },
+    {
+      "id": "g1",
+      "kind": "usecase",
+      "label": "Xem chỉ số đất, khuyến nghị bón phân,\ncảnh báo và quan trắc",
+      "x": 390,
+      "y": 180
+    },
+    {
+      "id": "g2",
+      "kind": "usecase",
+      "label": "Chụp ảnh lá, phân tích ảnh lá\nbằng AI, ghi và thẩm định nhật ký",
+      "x": 390,
+      "y": 390
+    },
+    {
+      "id": "g3",
+      "kind": "usecase",
+      "label": "Đăng nhập, quản lý tài khoản,\nnhập kết quả lab,\nxuất dữ liệu nghiên cứu ẩn danh",
+      "x": 390,
+      "y": 600
+    },
+    {
+      "id": "g4",
+      "kind": "usecase",
+      "label": "Nhận số đo IoT và ảnh vệ tinh\n(hệ thống tự động)",
+      "x": 850,
+      "y": 390
+    },
+    {
+      "id": "iot",
+      "kind": "external",
+      "label": "Trạm IoT\n(MQTT/TLS)",
+      "x": 1100,
+      "y": 250,
+      "stereotype": "system"
+    },
+    {
+      "id": "sen",
+      "kind": "external",
+      "label": "Nguồn ảnh vệ tinh\nSentinel-2",
+      "x": 1100,
+      "y": 520,
+      "stereotype": "system"
+    }
+  ],
+  "edges": [
+    {
+      "from": "nh",
+      "to": "g1",
+      "kind": "association"
+    },
+    {
+      "from": "nh",
+      "to": "g2",
+      "kind": "association"
+    },
+    {
+      "from": "htx",
+      "to": "g1",
+      "kind": "association"
+    },
+    {
+      "from": "htx",
+      "to": "g2",
+      "kind": "association"
+    },
+    {
+      "from": "kn",
+      "to": "g1",
+      "kind": "association"
+    },
+    {
+      "from": "kn",
+      "to": "g2",
+      "kind": "association"
+    },
+    {
+      "from": "kn",
+      "to": "g3",
+      "kind": "association"
+    },
+    {
+      "from": "qt",
+      "to": "g3",
+      "kind": "association"
+    },
+    {
+      "from": "iot",
+      "to": "g4",
+      "kind": "association"
+    },
+    {
+      "from": "sen",
+      "to": "g4",
+      "kind": "association"
+    }
+  ]
+}
