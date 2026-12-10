@@ -1,0 +1,43 @@
+{
+  "kind": "usecase",
+  "nodes": [
+    {"id": "sys", "kind": "boundary", "label": "Hệ thống REMIT AIoT Lâm Đồng", "x": 225, "y": 20, "w": 750, "h": 1090},
+    {"id": "nh", "kind": "actor", "label": "Nông hộ", "x": 100, "y": 530},
+    {"id": "cb", "kind": "actor", "label": "Cán bộ kỹ thuật\n(Sở NN&MT,\nKhuyến nông)", "x": 1100, "y": 530},
+    {"id": "iot", "kind": "external", "label": "Trạm IoT", "stereotype": "system", "x": 1100, "y": 1040},
+
+    {"id": "soil", "kind": "usecase", "label": "Xem chỉ số đất\ncủa vườn", "x": 390, "y": 130},
+    {"id": "photo", "kind": "usecase", "label": "Chụp ảnh lá", "x": 390, "y": 230},
+    {"id": "diary", "kind": "usecase", "label": "Ghi nhật ký\ncanh tác", "x": 390, "y": 850},
+    {"id": "login", "kind": "usecase", "label": "Đăng nhập\n(phân quyền RBAC)", "x": 600, "y": 410},
+    {"id": "alert", "kind": "usecase", "label": "Nhận cảnh báo\nvùng rễ", "x": 600, "y": 505},
+    {"id": "advice", "kind": "usecase", "label": "Xem khuyến nghị\nbón phân", "x": 600, "y": 600},
+    {"id": "shap", "kind": "usecase", "label": "Giải thích SHAP", "x": 470, "y": 745},
+    {"id": "guard", "kind": "usecase", "label": "Kiểm tra rào chắn\nnông học", "x": 730, "y": 745},
+    {"id": "map", "kind": "usecase", "label": "Xem bản đồ\ndinh dưỡng đất", "x": 810, "y": 120},
+    {"id": "mon", "kind": "usecase", "label": "Theo dõi\nquan trắc", "x": 810, "y": 215},
+    {"id": "lab", "kind": "usecase", "label": "Nhập kết quả\nphân tích đất (Lab)", "x": 810, "y": 310},
+    {"id": "review", "kind": "usecase", "label": "Thẩm định nhật ký", "x": 810, "y": 850},
+    {"id": "comment", "kind": "usecase", "label": "Góp ý cho nông hộ", "x": 810, "y": 950},
+    {"id": "send", "kind": "usecase", "label": "Gửi số đo cảm biến", "x": 600, "y": 1040}
+  ],
+  "edges": [
+    {"from": "nh", "to": "soil", "kind": "association", "via": [[250, 130]]},
+    {"from": "nh", "to": "photo", "kind": "association"},
+    {"from": "nh", "to": "login", "kind": "association"},
+    {"from": "nh", "to": "alert", "kind": "association"},
+    {"from": "nh", "to": "advice", "kind": "association"},
+    {"from": "nh", "to": "diary", "kind": "association"},
+    {"from": "cb", "to": "map", "kind": "association", "via": [[950, 120]]},
+    {"from": "cb", "to": "mon", "kind": "association", "via": [[950, 215]]},
+    {"from": "cb", "to": "lab", "kind": "association"},
+    {"from": "cb", "to": "login", "kind": "association"},
+    {"from": "cb", "to": "alert", "kind": "association"},
+    {"from": "cb", "to": "advice", "kind": "association"},
+    {"from": "cb", "to": "review", "kind": "association"},
+    {"from": "iot", "to": "send", "kind": "association"},
+    {"from": "advice", "to": "shap", "kind": "include"},
+    {"from": "advice", "to": "guard", "kind": "include"},
+    {"from": "comment", "to": "review", "kind": "extend"}
+  ]
+}

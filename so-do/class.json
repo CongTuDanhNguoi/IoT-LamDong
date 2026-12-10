@@ -1,0 +1,27 @@
+{
+  "kind": "class",
+  "nodes": [
+    {"id": "st", "kind": "class", "name": "Station", "x": 170, "y": 250, "attrs": [
+      "+ id: string", "+ name: string", "+ cluster: 1 | 2", "+ crop: Crop", "+ lat: number", "+ lng: number", "+ danger: boolean",
+      "+ ph: number", "+ om: number", "+ n: number", "+ p: number", "+ k: number", "+ cec: number",
+      "+ vwc: number", "+ ec: number", "+ temp: number"]},
+    {"id": "ga", "kind": "class", "name": "Garden", "x": 170, "y": 620, "attrs": [
+      "+ station: string", "+ advice: string[]", "+ confidence: number", "+ leaf: string"]},
+    {"id": "al", "kind": "class", "name": "Alert", "x": 560, "y": 620, "attrs": [
+      "+ stationId: string", "+ stationName: string", "+ metric: MetricKey", "+ level: 'warn' | 'danger'", "+ text: string", "+ badDays: number"]},
+    {"id": "re", "kind": "class", "name": "Recommendation", "x": 560, "y": 130},
+    {"id": "do", "kind": "class", "name": "Dose", "x": 940, "y": 130, "attrs": [
+      "+ el: Nutrient", "+ practice: number", "+ base: number", "+ dose: number", "+ saving: number"]},
+    {"id": "gu", "kind": "class", "name": "Guard", "x": 560, "y": 360, "attrs": ["+ ok: boolean", "+ text: string"]},
+    {"id": "sp", "kind": "class", "name": "ShapPart", "x": 940, "y": 360, "attrs": ["+ label: string", "+ value: number"]},
+    {"id": "en", "kind": "class", "name": "Entry", "x": 940, "y": 620, "attrs": [
+      "+ id: number", "+ time: string", "+ kind: string", "+ note: string", "+ status: 'pending' | 'approved' | 'rejected'", "+ comment: string"]}
+  ],
+  "edges": [
+    {"from": "ga", "to": "st", "kind": "generalization"},
+    {"from": "ga", "to": "al", "kind": "association", "navigable": true, "label": "alerts", "toMult": "0..*"},
+    {"from": "re", "to": "do", "kind": "composition", "label": "doses", "fromMult": "1", "toMult": "3"},
+    {"from": "re", "to": "gu", "kind": "composition", "label": "guards", "fromMult": "1", "toMult": "4"},
+    {"from": "do", "to": "sp", "kind": "composition", "label": "parts", "fromMult": "1", "toMult": "5"}
+  ]
+}

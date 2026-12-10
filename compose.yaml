@@ -1,0 +1,14 @@
+name: lamdong-soil
+
+services:
+  api:
+    build: ./backend
+    restart: unless-stopped
+
+  web:
+    build: ./webgis
+    restart: unless-stopped
+    ports:
+      - "${WEB_PORT:-8080}:80"
+    depends_on:
+      - api

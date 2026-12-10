@@ -1,0 +1,20 @@
+# dependencies
+node_modules/
+.venv/
+__pycache__/
+*.pyc
+
+# build output
+dist/
+.expo/
+web-build/
+
+# local env and tool state
+.env
+.env.*
+!.env.example
+.claude/
+.taste-skill/
+*.log
+.DS_Store
+Thumbs.db

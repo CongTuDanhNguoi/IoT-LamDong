@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1195" height="690" viewBox="0 0 1195 690" font-family="Inter, Segoe UI, Arial, sans-serif" fill="#111">
+<rect width="1195" height="690" fill="#fff"/>
+<rect x="225" y="20" width="750" height="640" fill="none" stroke="#111" stroke-width="1.5"/>
+<text x="600.0" y="50.0" font-size="18" text-anchor="middle" font-weight="700">Hệ thống REMIT AIoT Lâm Đồng</text>
+<path d="M134.0 168.6L500.5 154.0" fill="none" stroke="#111" stroke-width="1.3"/>
+<path d="M133.1 177.9L515.5 269.7" fill="none" stroke="#111" stroke-width="1.3"/>
+<path d="M133.1 402.1L515.5 310.3" fill="none" stroke="#111" stroke-width="1.3"/>
+<path d="M1035.0 430.0L700.0 430.0" fill="none" stroke="#111" stroke-width="1.3"/>
+<path d="M600.0 511.0L600.0 468.0" fill="none" stroke="#111" stroke-width="1.3" stroke-dasharray="7 5"/>
+<g fill="none" stroke="#111" stroke-width="1.8"><circle cx="100" cy="142" r="13"/><path d="M100 155V192M77 170H123M100 192L81 222M100 192L119 222"/></g>
+<text x="100.0" y="244.0" font-size="15" text-anchor="middle" font-weight="700">Cán bộ kỹ thuật</text>
+<g fill="none" stroke="#111" stroke-width="1.8"><circle cx="100" cy="382" r="13"/><path d="M100 395V432M77 410H123M100 432L81 462M100 432L119 462"/></g>
+<text x="100.0" y="484.0" font-size="15" text-anchor="middle" font-weight="700">Nông hộ</text>
+<rect x="1035.0" y="400.0" width="130.0" height="60.0" fill="#fff" stroke="#111" stroke-width="1.6"/>
+<text x="1100.0" y="426.0" font-size="13" text-anchor="middle" font-style="italic">«system»</text>
+<text x="1100.0" y="445.0" font-size="15" text-anchor="middle" font-weight="700">Trạm IoT</text>
+<ellipse cx="600" cy="150" rx="100.0" ry="38" fill="#eef6ee" stroke="#111" stroke-width="1.4"/>
+<text x="600.0" y="145.5" font-size="15" text-anchor="middle">Giao diện web</text>
+<text x="600.0" y="164.5" font-size="15" text-anchor="middle">(máy tính)</text>
+<ellipse cx="600" cy="290" rx="100.0" ry="38" fill="#eef6ee" stroke="#111" stroke-width="1.4"/>
+<text x="600.0" y="285.5" font-size="15" text-anchor="middle">Giao diện app</text>
+<text x="600.0" y="304.5" font-size="15" text-anchor="middle">(điện thoại)</text>
+<ellipse cx="600" cy="430" rx="100.0" ry="38" fill="#eef6ee" stroke="#111" stroke-width="1.4"/>
+<text x="600.0" y="425.5" font-size="15" text-anchor="middle">API dùng chung</text>
+<text x="600.0" y="444.5" font-size="15" text-anchor="middle">và xử lý dữ liệu</text>
+<path d="M492.8 511.0H693.2L707.2 525.0V609.0H492.8Z M693.2 511.0V525.0H707.2" fill="#fffbe6" stroke="#111" stroke-width="1.2"/>
+<text x="504.8" y="537.0" font-size="14" text-anchor="start">Web và app gọi cùng một</text>
+<text x="504.8" y="556.0" font-size="14" text-anchor="start">API.</text>
+<text x="504.8" y="575.0" font-size="14" text-anchor="start">Dữ liệu lưu ở PostgreSQL</text>
+<text x="504.8" y="594.0" font-size="14" text-anchor="start">và PostGIS.</text>
+</svg>

@@ -1,0 +1,20 @@
+{
+  "kind": "usecase",
+  "nodes": [
+    {"id": "sys", "kind": "boundary", "label": "Hệ thống REMIT AIoT Lâm Đồng", "x": 225, "y": 20, "w": 750, "h": 640},
+    {"id": "cb", "kind": "actor", "label": "Cán bộ kỹ thuật", "x": 100, "y": 180},
+    {"id": "nh", "kind": "actor", "label": "Nông hộ", "x": 100, "y": 420},
+    {"id": "iot", "kind": "external", "label": "Trạm IoT", "stereotype": "system", "x": 1100, "y": 430},
+    {"id": "web", "kind": "usecase", "label": "Giao diện web\n(máy tính)", "x": 600, "y": 150},
+    {"id": "app", "kind": "usecase", "label": "Giao diện app\n(điện thoại)", "x": 600, "y": 290},
+    {"id": "api", "kind": "usecase", "label": "API dùng chung\nvà xử lý dữ liệu", "x": 600, "y": 430},
+    {"id": "n1", "kind": "note", "label": "Web và app gọi cùng một API.\nDữ liệu lưu ở PostgreSQL và PostGIS.", "x": 600, "y": 560}
+  ],
+  "edges": [
+    {"from": "cb", "to": "web", "kind": "association"},
+    {"from": "cb", "to": "app", "kind": "association"},
+    {"from": "nh", "to": "app", "kind": "association"},
+    {"from": "iot", "to": "api", "kind": "association"},
+    {"from": "n1", "to": "api", "kind": "anchor"}
+  ]
+}
