@@ -4,117 +4,130 @@
     {
       "id": "sys",
       "kind": "boundary",
-      "label": "Ứng dụng nông hộ và khuyến nông (Smart Farm, điện thoại)",
+      "label": "REMIT Smart Farm (web thích ứng di động)",
       "x": 225,
       "y": 20,
-      "w": 750,
-      "h": 900
+      "w": 800,
+      "h": 1060
     },
     {
       "id": "htx",
       "kind": "actor",
       "label": "HTX",
       "x": 100,
-      "y": 160
+      "y": 250
     },
     {
       "id": "nh",
       "kind": "actor",
       "label": "Nông hộ",
       "x": 100,
-      "y": 450
+      "y": 650
     },
     {
       "id": "kn",
       "kind": "actor",
       "label": "Khuyến nông",
-      "x": 1100,
-      "y": 600
+      "x": 1160,
+      "y": 280
     },
     {
       "id": "login",
       "kind": "usecase",
       "label": "Đăng nhập\n(phân quyền RBAC)",
-      "x": 620,
-      "y": 110
+      "x": 640,
+      "y": 100
     },
     {
       "id": "soil",
       "kind": "usecase",
       "label": "Xem chỉ số đất của vườn\n(pH, độ ẩm, EC, nhiệt độ)",
-      "x": 390,
-      "y": 170
+      "x": 410,
+      "y": 220
     },
     {
       "id": "reg",
       "kind": "usecase",
       "label": "Xem bảng khuyến cáo\nbón phân theo vùng",
-      "x": 390,
-      "y": 280
-    },
-    {
-      "id": "adv",
-      "kind": "usecase",
-      "label": "Xem khuyến nghị\nbón phân",
-      "x": 390,
-      "y": 390
-    },
-    {
-      "id": "al",
-      "kind": "usecase",
-      "label": "Nhận cảnh báo\nngưỡng vùng rễ",
-      "x": 390,
-      "y": 500
-    },
-    {
-      "id": "photo",
-      "kind": "usecase",
-      "label": "Chụp ảnh lá",
-      "x": 390,
-      "y": 610
-    },
-    {
-      "id": "leaf",
-      "kind": "usecase",
-      "label": "Phân tích ảnh lá bằng AI\n(triệu chứng, mức độ %)",
-      "x": 390,
-      "y": 720
-    },
-    {
-      "id": "diary",
-      "kind": "usecase",
-      "label": "Ghi nhật ký canh tác",
-      "x": 390,
-      "y": 830
-    },
-    {
-      "id": "grd",
-      "kind": "usecase",
-      "label": "Kiểm tra rào chắn\nnông học",
-      "x": 850,
-      "y": 270
-    },
-    {
-      "id": "shap",
-      "kind": "usecase",
-      "label": "Giải thích SHAP",
-      "x": 850,
-      "y": 370,
-      "ry": 29
+      "x": 640,
+      "y": 330
     },
     {
       "id": "rev",
       "kind": "usecase",
       "label": "Thẩm định nhật ký",
-      "x": 850,
-      "y": 570
+      "x": 880,
+      "y": 230
     },
     {
-      "id": "com",
+      "id": "sup",
       "kind": "usecase",
-      "label": "Góp ý cho nông hộ",
-      "x": 850,
-      "y": 670
+      "label": "Hỗ trợ nông hộ từ xa",
+      "x": 880,
+      "y": 340
+    },
+    {
+      "id": "adv",
+      "kind": "usecase",
+      "label": "Xem khuyến nghị\nbón phân",
+      "x": 410,
+      "y": 520
+    },
+    {
+      "id": "shap",
+      "kind": "usecase",
+      "label": "Giải thích SHAP",
+      "x": 860,
+      "y": 545
+    },
+    {
+      "id": "grd",
+      "kind": "usecase",
+      "label": "Kiểm tra rào chắn\nnông học",
+      "x": 860,
+      "y": 635
+    },
+    {
+      "id": "cmp",
+      "kind": "usecase",
+      "label": "Đối chiếu lá vàng hồ tiêu\nvới số đo đất 3 tầng",
+      "x": 860,
+      "y": 1000
+    },
+    {
+      "id": "al",
+      "kind": "usecase",
+      "label": "Nhận cảnh báo\nngưỡng vùng rễ",
+      "x": 410,
+      "y": 700
+    },
+    {
+      "id": "ph",
+      "kind": "usecase",
+      "label": "Cảnh báo nguy cơ\nbệnh rễ hồ tiêu",
+      "x": 860,
+      "y": 730
+    },
+    {
+      "id": "photo",
+      "kind": "usecase",
+      "label": "Chụp ảnh lá",
+      "x": 410,
+      "y": 860
+    },
+    {
+      "id": "leaf",
+      "kind": "usecase",
+      "label": "Phân tích ảnh lá bằng AI\n(triệu chứng, mức độ %)",
+      "x": 860,
+      "y": 860
+    },
+    {
+      "id": "diary",
+      "kind": "usecase",
+      "label": "Ghi nhật ký canh tác",
+      "x": 410,
+      "y": 1000
     }
   ],
   "edges": [
@@ -124,8 +137,8 @@
       "kind": "association",
       "via": [
         [
-          250,
-          110
+          240,
+          100
         ]
       ]
     },
@@ -145,8 +158,8 @@
       "kind": "association",
       "via": [
         [
-          250,
-          110
+          240,
+          100
         ]
       ]
     },
@@ -158,7 +171,13 @@
     {
       "from": "nh",
       "to": "reg",
-      "kind": "association"
+      "kind": "association",
+      "via": [
+        [
+          250,
+          390
+        ]
+      ]
     },
     {
       "from": "nh",
@@ -178,24 +197,17 @@
     {
       "from": "nh",
       "to": "diary",
-      "kind": "association",
-      "via": [
-        [
-          260,
-          830
-        ]
-      ]
+      "kind": "association"
     },
     {
       "from": "kn",
       "to": "login",
-      "kind": "association",
-      "via": [
-        [
-          1010,
-          110
-        ]
-      ]
+      "kind": "association"
+    },
+    {
+      "from": "kn",
+      "to": "reg",
+      "kind": "association"
     },
     {
       "from": "kn",
@@ -203,9 +215,9 @@
       "kind": "association"
     },
     {
-      "from": "photo",
-      "to": "leaf",
-      "kind": "include"
+      "from": "kn",
+      "to": "sup",
+      "kind": "association"
     },
     {
       "from": "adv",
@@ -218,8 +230,18 @@
       "kind": "include"
     },
     {
-      "from": "com",
-      "to": "rev",
+      "from": "photo",
+      "to": "leaf",
+      "kind": "include"
+    },
+    {
+      "from": "ph",
+      "to": "al",
+      "kind": "extend"
+    },
+    {
+      "from": "cmp",
+      "to": "leaf",
       "kind": "extend"
     }
   ]

@@ -46,7 +46,7 @@ function marker(map: maplibregl.Map, lngLat: [number, number], className: string
 interface Props {
   station: Station
   onSelect: (s: Station) => void
-  onOpen: (tab: Tab) => void
+  onOpen?: (tab: Tab) => void // bỏ trống khi vai trò không có trang khuyến nghị, quan trắc
 }
 
 export default function MapView({ station, onSelect, onOpen }: Props) {
@@ -131,10 +131,12 @@ export default function MapView({ station, onSelect, onOpen }: Props) {
               </div>
             ))}
           </dl>
-          <div className="actions">
-            <button className="btn" onClick={() => onOpen('advice')}>Xem khuyến nghị bón</button>
-            <button className="btn ghost" onClick={() => onOpen('monitor')}>Xem quan trắc</button>
-          </div>
+          {onOpen && (
+            <div className="actions">
+              <button className="btn" onClick={() => onOpen('advice')}>Xem khuyến nghị bón</button>
+              <button className="btn ghost" onClick={() => onOpen('monitor')}>Xem quan trắc</button>
+            </div>
+          )}
         </section>
       </aside>
     </div>

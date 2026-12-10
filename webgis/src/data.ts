@@ -7,7 +7,7 @@ export type LayerKey = 'ph' | 'om' | 'n' | 'p' | 'k' | 'cec'
 export type MetricKey = 'vwc' | 'ph' | 'ec' | 'temp'
 export type StageKey = 'bloom' | 'fruit' | 'after'
 export type Nutrient = 'N' | 'P' | 'K'
-export type Tab = 'map' | 'monitor' | 'advice' | 'kpi'
+export type Tab = 'map' | 'monitor' | 'advice' | 'compare' | 'accounts' | 'export'
 
 export type Station = Record<LayerKey | MetricKey, number> & {
   id: string

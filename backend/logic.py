@@ -65,6 +65,12 @@ def out_of_range(v, m):
     return v < m["lo"] or v > m["hi"]
 
 
+def layers(s):
+    """Đo 3 tầng vùng rễ hồ tiêu (thuyết minh tr.20): VWC, pH, EC. GIẢ LẬP từ số đo tầng mặt."""
+    return [dict(depth=d, vwc=round(s["vwc"] + dv, 1), ph=round(s["ph"] + dp, 2), ec=round(s["ec"] + de, 2))
+            for d, dv, dp, de in [("0–20 cm", 0, 0, 0), ("30 cm", 2.5, -0.1, -0.1), ("45 cm", 4.5, -0.2, -0.15)]]
+
+
 def station_alerts(station):
     out = []
     for key, m in METRICS.items():

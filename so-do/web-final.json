@@ -5,144 +5,129 @@
       "id": "sys",
       "kind": "boundary",
       "label": "Nền tảng WebGIS AIoT (giao diện máy tính)",
-      "x": 225,
+      "x": 250,
       "y": 20,
-      "w": 750,
-      "h": 830
+      "w": 900,
+      "h": 1100
     },
     {
       "id": "qt",
       "kind": "actor",
       "label": "Quản trị tỉnh",
       "x": 100,
-      "y": 300
+      "y": 450
     },
     {
       "id": "kn",
       "kind": "actor",
       "label": "Khuyến nông",
-      "x": 1100,
-      "y": 600
-    },
-    {
-      "id": "ext",
-      "kind": "external",
-      "label": "Nguồn ảnh vệ tinh Sentinel-2",
-      "x": 100,
-      "y": 800,
-      "stereotype": "system"
+      "x": 1300,
+      "y": 450
     },
     {
       "id": "login",
       "kind": "usecase",
       "label": "Đăng nhập\n(phân quyền RBAC)",
-      "x": 620,
+      "x": 700,
       "y": 110
     },
     {
       "id": "map",
       "kind": "usecase",
-      "label": "Xem bản đồ dinh dưỡng\nđất 6 lớp",
-      "x": 390,
-      "y": 170
+      "label": "Xem bản đồ dinh dưỡng\nđất 6 lớp và 08 trạm",
+      "x": 700,
+      "y": 230
     },
     {
       "id": "unc",
       "kind": "usecase",
       "label": "Xem bản đồ\nđộ bất định",
-      "x": 390,
-      "y": 270
-    },
-    {
-      "id": "sen",
-      "kind": "usecase",
-      "label": "Xem lớp ảnh vệ tinh\nSentinel-2",
-      "x": 390,
-      "y": 370
+      "x": 700,
+      "y": 340
     },
     {
       "id": "acc",
       "kind": "usecase",
       "label": "Quản lý tài khoản\nvà phân quyền",
-      "x": 390,
-      "y": 470
+      "x": 430,
+      "y": 480
     },
     {
       "id": "exp",
       "kind": "usecase",
-      "label": "Xuất dữ liệu nghiên cứu\n(đã ẩn danh)",
-      "x": 390,
-      "y": 570
+      "label": "Xuất dữ liệu\nnghiên cứu",
+      "x": 430,
+      "y": 610
     },
     {
-      "id": "grd",
+      "id": "anon",
       "kind": "usecase",
-      "label": "Kiểm tra rào chắn\nnông học",
-      "x": 620,
-      "y": 270
+      "label": "Ẩn danh hóa thông tin\nnông hộ",
+      "x": 430,
+      "y": 760
     },
     {
-      "id": "adv",
+      "id": "view",
       "kind": "usecase",
-      "label": "Xem khuyến nghị liều\nbón theo cây, giai đoạn",
-      "x": 850,
-      "y": 170
-    },
-    {
-      "id": "shap",
-      "kind": "usecase",
-      "label": "Giải thích SHAP",
-      "x": 850,
-      "y": 270,
-      "ry": 29
+      "label": "Xem ảnh lá và\nnhật ký canh tác",
+      "x": 960,
+      "y": 460
     },
     {
       "id": "mon",
       "kind": "usecase",
       "label": "Theo dõi chuỗi đo\nIoT đã hiệu chuẩn",
-      "x": 850,
-      "y": 380
+      "x": 960,
+      "y": 570
     },
     {
       "id": "al",
       "kind": "usecase",
       "label": "Nhận cảnh báo\nngưỡng vùng rễ",
-      "x": 850,
-      "y": 480
+      "x": 960,
+      "y": 680
     },
     {
       "id": "ph",
       "kind": "usecase",
-      "label": "Nhận cảnh báo nguy cơ\nbệnh rễ hồ tiêu",
-      "x": 850,
-      "y": 580
+      "label": "Cảnh báo nguy cơ\nbệnh rễ hồ tiêu",
+      "x": 960,
+      "y": 810
+    },
+    {
+      "id": "adv",
+      "kind": "usecase",
+      "label": "Xem khuyến nghị liều bón\ntheo cây, giai đoạn",
+      "x": 960,
+      "y": 940
+    },
+    {
+      "id": "shap",
+      "kind": "usecase",
+      "label": "Giải thích SHAP",
+      "x": 640,
+      "y": 880
+    },
+    {
+      "id": "grd",
+      "kind": "usecase",
+      "label": "Kiểm tra rào chắn\nnông học",
+      "x": 640,
+      "y": 970
     },
     {
       "id": "cmp",
       "kind": "usecase",
-      "label": "Đối chiếu ảnh lá\nvới số đo đất 3 tầng",
-      "x": 850,
-      "y": 680
-    },
-    {
-      "id": "lab",
-      "kind": "usecase",
-      "label": "Nhập kết quả phân tích\nlab ISO 17025",
-      "x": 850,
-      "y": 780
+      "label": "Đối chiếu lá vàng hồ tiêu\nvới số đo đất 3 tầng",
+      "x": 700,
+      "y": 590
     }
   ],
   "edges": [
     {
       "from": "qt",
       "to": "login",
-      "kind": "association",
-      "via": [
-        [
-          250,
-          110
-        ]
-      ]
+      "kind": "association"
     },
     {
       "from": "qt",
@@ -156,46 +141,33 @@
     },
     {
       "from": "qt",
-      "to": "sen",
-      "kind": "association"
-    },
-    {
-      "from": "qt",
       "to": "acc",
       "kind": "association"
     },
     {
       "from": "qt",
       "to": "exp",
-      "kind": "association",
-      "via": [
-        [
-          250,
-          570
-        ]
-      ]
+      "kind": "association"
     },
     {
       "from": "kn",
       "to": "login",
-      "kind": "association",
-      "via": [
-        [
-          1010,
-          110
-        ]
-      ]
+      "kind": "association"
     },
     {
       "from": "kn",
-      "to": "adv",
-      "kind": "association",
-      "via": [
-        [
-          1010,
-          170
-        ]
-      ]
+      "to": "map",
+      "kind": "association"
+    },
+    {
+      "from": "kn",
+      "to": "unc",
+      "kind": "association"
+    },
+    {
+      "from": "kn",
+      "to": "view",
+      "kind": "association"
     },
     {
       "from": "kn",
@@ -209,29 +181,19 @@
     },
     {
       "from": "kn",
-      "to": "ph",
-      "kind": "association"
-    },
-    {
-      "from": "kn",
-      "to": "cmp",
-      "kind": "association"
-    },
-    {
-      "from": "kn",
-      "to": "lab",
-      "kind": "association"
-    },
-    {
-      "from": "ext",
-      "to": "sen",
+      "to": "adv",
       "kind": "association",
       "via": [
         [
-          250,
-          370
+          1130,
+          940
         ]
       ]
+    },
+    {
+      "from": "exp",
+      "to": "anon",
+      "kind": "include"
     },
     {
       "from": "adv",
@@ -242,6 +204,16 @@
       "from": "adv",
       "to": "grd",
       "kind": "include"
+    },
+    {
+      "from": "ph",
+      "to": "al",
+      "kind": "extend"
+    },
+    {
+      "from": "cmp",
+      "to": "view",
+      "kind": "extend"
     }
   ]
 }

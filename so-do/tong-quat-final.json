@@ -4,134 +4,294 @@
     {
       "id": "sys",
       "kind": "boundary",
-      "label": "Hệ thống REMIT AIoT Lâm Đồng (web và app dùng chung API)",
-      "x": 225,
+      "label": "Hệ thống REMIT AIoT Lâm Đồng",
+      "x": 250,
       "y": 20,
-      "w": 750,
-      "h": 780
+      "w": 800,
+      "h": 1120
     },
     {
       "id": "qt",
       "kind": "actor",
       "label": "Quản trị tỉnh",
       "x": 100,
-      "y": 700
+      "y": 170
     },
     {
       "id": "kn",
       "kind": "actor",
       "label": "Khuyến nông",
       "x": 100,
-      "y": 540
+      "y": 420
     },
     {
       "id": "htx",
       "kind": "actor",
       "label": "HTX",
       "x": 100,
-      "y": 360
+      "y": 660
     },
     {
       "id": "nh",
       "kind": "actor",
       "label": "Nông hộ",
       "x": 100,
-      "y": 180
+      "y": 900
     },
     {
-      "id": "g1",
+      "id": "acc",
       "kind": "usecase",
-      "label": "Xem chỉ số đất, khuyến nghị bón phân,\ncảnh báo và quan trắc",
-      "x": 390,
-      "y": 180
+      "label": "Quản lý tài khoản\nvà phân quyền",
+      "x": 450,
+      "y": 110
     },
     {
-      "id": "g2",
+      "id": "exp",
       "kind": "usecase",
-      "label": "Chụp ảnh lá, phân tích ảnh lá\nbằng AI, ghi và thẩm định nhật ký",
-      "x": 390,
-      "y": 390
+      "label": "Xuất dữ liệu nghiên cứu\nđã ẩn danh",
+      "x": 450,
+      "y": 210
     },
     {
-      "id": "g3",
+      "id": "map",
       "kind": "usecase",
-      "label": "Đăng nhập, quản lý tài khoản,\nnhập kết quả lab,\nxuất dữ liệu nghiên cứu ẩn danh",
-      "x": 390,
-      "y": 600
+      "label": "Xem bản đồ\ndinh dưỡng đất",
+      "x": 450,
+      "y": 310
     },
     {
-      "id": "g4",
+      "id": "rev",
       "kind": "usecase",
-      "label": "Nhận số đo IoT và ảnh vệ tinh\n(hệ thống tự động)",
-      "x": 850,
-      "y": 390
+      "label": "Thẩm định nhật ký\nvà hỗ trợ từ xa",
+      "x": 450,
+      "y": 410
+    },
+    {
+      "id": "soil",
+      "kind": "usecase",
+      "label": "Theo dõi chỉ số đất",
+      "x": 450,
+      "y": 520
+    },
+    {
+      "id": "reg",
+      "kind": "usecase",
+      "label": "Xem bảng khuyến cáo\nbón phân theo vùng",
+      "x": 450,
+      "y": 630
+    },
+    {
+      "id": "adv",
+      "kind": "usecase",
+      "label": "Xem khuyến nghị\nbón phân",
+      "x": 470,
+      "y": 740
+    },
+    {
+      "id": "al",
+      "kind": "usecase",
+      "label": "Nhận cảnh báo",
+      "x": 470,
+      "y": 850
+    },
+    {
+      "id": "photo",
+      "kind": "usecase",
+      "label": "Chụp và phân tích\nảnh lá",
+      "x": 450,
+      "y": 960
+    },
+    {
+      "id": "diary",
+      "kind": "usecase",
+      "label": "Ghi nhật ký canh tác",
+      "x": 450,
+      "y": 1070
+    },
+    {
+      "id": "gIot",
+      "kind": "usecase",
+      "label": "Tiếp nhận số đo IoT",
+      "x": 860,
+      "y": 250
+    },
+    {
+      "id": "gSen",
+      "kind": "usecase",
+      "label": "Tiếp nhận ảnh vệ tinh",
+      "x": 860,
+      "y": 450
+    },
+    {
+      "id": "gMet",
+      "kind": "usecase",
+      "label": "Tiếp nhận dữ liệu\nkhí tượng thủy văn",
+      "x": 860,
+      "y": 650
+    },
+    {
+      "id": "gLab",
+      "kind": "usecase",
+      "label": "Tiếp nhận kết quả\nphân tích đất, lá",
+      "x": 860,
+      "y": 850
     },
     {
       "id": "iot",
       "kind": "external",
-      "label": "Trạm IoT\n(MQTT/TLS)",
-      "x": 1100,
-      "y": 250,
-      "stereotype": "system"
+      "label": "Trạm IoT\n(qua Gateway)",
+      "stereotype": "system",
+      "x": 1180,
+      "y": 250
     },
     {
       "id": "sen",
       "kind": "external",
       "label": "Nguồn ảnh vệ tinh\nSentinel-2",
-      "x": 1100,
-      "y": 520,
-      "stereotype": "system"
+      "stereotype": "system",
+      "x": 1180,
+      "y": 450
+    },
+    {
+      "id": "met",
+      "kind": "external",
+      "label": "Đài Khí tượng\nThủy văn",
+      "stereotype": "system",
+      "x": 1180,
+      "y": 650
+    },
+    {
+      "id": "lab",
+      "kind": "external",
+      "label": "Phòng thí nghiệm\nISO/IEC 17025",
+      "stereotype": "system",
+      "x": 1180,
+      "y": 850
+    },
+    {
+      "id": "n1",
+      "kind": "note",
+      "label": "Mọi người dùng phải đăng nhập,\nphân quyền theo vai trò (RBAC)",
+      "x": 860,
+      "y": 1040
     }
   ],
   "edges": [
     {
-      "from": "nh",
-      "to": "g1",
-      "kind": "association"
-    },
-    {
-      "from": "nh",
-      "to": "g2",
-      "kind": "association"
-    },
-    {
-      "from": "htx",
-      "to": "g1",
-      "kind": "association"
-    },
-    {
-      "from": "htx",
-      "to": "g2",
-      "kind": "association"
-    },
-    {
-      "from": "kn",
-      "to": "g1",
-      "kind": "association"
-    },
-    {
-      "from": "kn",
-      "to": "g2",
-      "kind": "association"
-    },
-    {
-      "from": "kn",
-      "to": "g3",
+      "from": "qt",
+      "to": "acc",
       "kind": "association"
     },
     {
       "from": "qt",
-      "to": "g3",
+      "to": "exp",
+      "kind": "association"
+    },
+    {
+      "from": "qt",
+      "to": "map",
+      "kind": "association"
+    },
+    {
+      "from": "kn",
+      "to": "map",
+      "kind": "association"
+    },
+    {
+      "from": "kn",
+      "to": "rev",
+      "kind": "association"
+    },
+    {
+      "from": "kn",
+      "to": "soil",
+      "kind": "association"
+    },
+    {
+      "from": "kn",
+      "to": "reg",
+      "kind": "association"
+    },
+    {
+      "from": "kn",
+      "to": "adv",
+      "kind": "association",
+      "via": [
+        [
+          270,
+          690
+        ]
+      ]
+    },
+    {
+      "from": "kn",
+      "to": "al",
+      "kind": "association",
+      "via": [
+        [
+          230,
+          750
+        ]
+      ]
+    },
+    {
+      "from": "htx",
+      "to": "soil",
+      "kind": "association"
+    },
+    {
+      "from": "htx",
+      "to": "reg",
+      "kind": "association"
+    },
+    {
+      "from": "nh",
+      "to": "soil",
+      "kind": "association"
+    },
+    {
+      "from": "nh",
+      "to": "reg",
+      "kind": "association"
+    },
+    {
+      "from": "nh",
+      "to": "adv",
+      "kind": "association"
+    },
+    {
+      "from": "nh",
+      "to": "al",
+      "kind": "association"
+    },
+    {
+      "from": "nh",
+      "to": "photo",
+      "kind": "association"
+    },
+    {
+      "from": "nh",
+      "to": "diary",
       "kind": "association"
     },
     {
       "from": "iot",
-      "to": "g4",
+      "to": "gIot",
       "kind": "association"
     },
     {
       "from": "sen",
-      "to": "g4",
+      "to": "gSen",
+      "kind": "association"
+    },
+    {
+      "from": "met",
+      "to": "gMet",
+      "kind": "association"
+    },
+    {
+      "from": "lab",
+      "to": "gLab",
       "kind": "association"
     }
   ]

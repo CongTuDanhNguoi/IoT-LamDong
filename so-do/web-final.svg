@@ -1,76 +1,79 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1181" height="880" viewBox="0 0 1181 880" font-family="Inter, Segoe UI, Arial, sans-serif" fill="#111">
-<rect width="1181" height="880" fill="#fff"/>
-<rect x="225" y="20" width="750" height="830" fill="none" stroke="#111" stroke-width="1.5"/>
-<text x="600.0" y="50.0" font-size="18" text-anchor="middle" font-weight="700">Nền tảng WebGIS AIoT (giao diện máy tính)</text>
-<path d="M121.8 263.9L250.0 110.0L520.0 110.0" fill="none" stroke="#111" stroke-width="1.3"/>
-<path d="M131.4 277.0L320.6 198.7" fill="none" stroke="#111" stroke-width="1.3"/>
-<path d="M133.9 287.7L291.6 276.8" fill="none" stroke="#111" stroke-width="1.3"/>
-<path d="M132.8 299.0L309.1 347.7" fill="none" stroke="#111" stroke-width="1.3"/>
-<path d="M128.9 307.9L337.8 437.6" fill="none" stroke="#111" stroke-width="1.3"/>
-<path d="M116.1 320.0L250.0 570.0L290.0 570.0" fill="none" stroke="#111" stroke-width="1.3"/>
-<path d="M1093.7 556.6L1010.0 110.0L720.0 110.0" fill="none" stroke="#111" stroke-width="1.3"/>
-<path d="M1092.9 556.8L1010.0 170.0L951.7 170.0" fill="none" stroke="#111" stroke-width="1.3"/>
-<path d="M1074.0 568.1L891.2 414.6" fill="none" stroke="#111" stroke-width="1.3"/>
-<path d="M1068.9 576.3L915.4 508.8" fill="none" stroke="#111" stroke-width="1.3"/>
-<path d="M1066.0 588.6L955.7 584.2" fill="none" stroke="#111" stroke-width="1.3"/>
-<path d="M1068.0 601.5L922.6 653.9" fill="none" stroke="#111" stroke-width="1.3"/>
-<path d="M1072.9 610.6L895.6 745.4" fill="none" stroke="#111" stroke-width="1.3"/>
-<path d="M113.8 760.5L250.0 370.0L290.0 370.0" fill="none" stroke="#111" stroke-width="1.3"/>
-<path d="M850.0 217.0L850.0 241.0" fill="none" stroke="#111" stroke-width="1.3" stroke-dasharray="7 5"/>
-<path d="M855.7 229.3L850.0 241.0L844.3 229.3" fill="none" stroke="#111" stroke-width="1.4"/>
-<text x="809.9" y="234.0" font-size="14" text-anchor="middle" font-style="italic">«include»</text>
-<path d="M775.9 202.2L685.8 241.4" fill="none" stroke="#111" stroke-width="1.3" stroke-dasharray="7 5"/>
-<path d="M698.8 241.9L685.8 241.4L694.3 231.5" fill="none" stroke="#111" stroke-width="1.4"/>
-<text x="710.7" y="205.2" font-size="14" text-anchor="middle" font-style="italic">«include»</text>
-<g fill="none" stroke="#111" stroke-width="1.8"><circle cx="100" cy="262" r="13"/><path d="M100 275V312M77 290H123M100 312L81 342M100 312L119 342"/></g>
-<text x="100.0" y="364.0" font-size="15" text-anchor="middle" font-weight="700">Quản trị tỉnh</text>
-<g fill="none" stroke="#111" stroke-width="1.8"><circle cx="1100" cy="562" r="13"/><path d="M1100 575V612M1077 590H1123M1100 612L1081 642M1100 612L1119 642"/></g>
-<text x="1100.0" y="664.0" font-size="15" text-anchor="middle" font-weight="700">Khuyến nông</text>
-<rect x="16.6" y="760.5" width="166.7" height="79.0" fill="#fff" stroke="#111" stroke-width="1.6"/>
-<text x="100.0" y="786.5" font-size="13" text-anchor="middle" font-style="italic">«system»</text>
-<text x="100.0" y="805.5" font-size="15" text-anchor="middle" font-weight="700">Nguồn ảnh vệ tinh</text>
-<text x="100.0" y="824.5" font-size="15" text-anchor="middle" font-weight="700">Sentinel-2</text>
-<ellipse cx="620" cy="110" rx="100.0" ry="38" fill="#eef6ee" stroke="#111" stroke-width="1.4"/>
-<text x="620.0" y="105.5" font-size="15" text-anchor="middle">Đăng nhập</text>
-<text x="620.0" y="124.5" font-size="15" text-anchor="middle">(phân quyền RBAC)</text>
-<ellipse cx="390" cy="170" rx="105.8" ry="38" fill="#eef6ee" stroke="#111" stroke-width="1.4"/>
-<text x="390.0" y="165.5" font-size="15" text-anchor="middle">Xem bản đồ dinh dưỡng</text>
-<text x="390.0" y="184.5" font-size="15" text-anchor="middle">đất 6 lớp</text>
-<ellipse cx="390" cy="270" rx="100.0" ry="38" fill="#eef6ee" stroke="#111" stroke-width="1.4"/>
-<text x="390.0" y="265.5" font-size="15" text-anchor="middle">Xem bản đồ</text>
-<text x="390.0" y="284.5" font-size="15" text-anchor="middle">độ bất định</text>
-<ellipse cx="390" cy="370" rx="100.0" ry="38" fill="#eef6ee" stroke="#111" stroke-width="1.4"/>
-<text x="390.0" y="365.5" font-size="15" text-anchor="middle">Xem lớp ảnh vệ tinh</text>
-<text x="390.0" y="384.5" font-size="15" text-anchor="middle">Sentinel-2</text>
-<ellipse cx="390" cy="470" rx="100.0" ry="38" fill="#eef6ee" stroke="#111" stroke-width="1.4"/>
-<text x="390.0" y="465.5" font-size="15" text-anchor="middle">Quản lý tài khoản</text>
-<text x="390.0" y="484.5" font-size="15" text-anchor="middle">và phân quyền</text>
-<ellipse cx="390" cy="570" rx="100.0" ry="47" fill="#eef6ee" stroke="#111" stroke-width="1.4"/>
-<text x="390.0" y="556.0" font-size="15" text-anchor="middle">Xuất dữ liệu nghiên</text>
-<text x="390.0" y="575.0" font-size="15" text-anchor="middle">cứu</text>
-<text x="390.0" y="594.0" font-size="15" text-anchor="middle">(đã ẩn danh)</text>
-<ellipse cx="620" cy="270" rx="100.0" ry="38" fill="#eef6ee" stroke="#111" stroke-width="1.4"/>
-<text x="620.0" y="265.5" font-size="15" text-anchor="middle">Kiểm tra rào chắn</text>
-<text x="620.0" y="284.5" font-size="15" text-anchor="middle">nông học</text>
-<ellipse cx="850" cy="170" rx="101.7" ry="47" fill="#eef6ee" stroke="#111" stroke-width="1.4"/>
-<text x="850.0" y="156.0" font-size="15" text-anchor="middle">Xem khuyến nghị liều</text>
-<text x="850.0" y="175.0" font-size="15" text-anchor="middle">bón theo cây, giai</text>
-<text x="850.0" y="194.0" font-size="15" text-anchor="middle">đoạn</text>
-<ellipse cx="850" cy="270" rx="100.0" ry="29" fill="#eef6ee" stroke="#111" stroke-width="1.4"/>
-<text x="850.0" y="275.0" font-size="15" text-anchor="middle">Giải thích SHAP</text>
-<ellipse cx="850" cy="380" rx="100.0" ry="38" fill="#eef6ee" stroke="#111" stroke-width="1.4"/>
-<text x="850.0" y="375.5" font-size="15" text-anchor="middle">Theo dõi chuỗi đo</text>
-<text x="850.0" y="394.5" font-size="15" text-anchor="middle">IoT đã hiệu chuẩn</text>
-<ellipse cx="850" cy="480" rx="100.0" ry="38" fill="#eef6ee" stroke="#111" stroke-width="1.4"/>
-<text x="850.0" y="475.5" font-size="15" text-anchor="middle">Nhận cảnh báo</text>
-<text x="850.0" y="494.5" font-size="15" text-anchor="middle">ngưỡng vùng rễ</text>
-<ellipse cx="850" cy="580" rx="106.4" ry="38" fill="#eef6ee" stroke="#111" stroke-width="1.4"/>
-<text x="850.0" y="575.5" font-size="15" text-anchor="middle">Nhận cảnh báo nguy cơ</text>
-<text x="850.0" y="594.5" font-size="15" text-anchor="middle">bệnh rễ hồ tiêu</text>
-<ellipse cx="850" cy="680" rx="100.0" ry="38" fill="#eef6ee" stroke="#111" stroke-width="1.4"/>
-<text x="850.0" y="675.5" font-size="15" text-anchor="middle">Đối chiếu ảnh lá</text>
-<text x="850.0" y="694.5" font-size="15" text-anchor="middle">với số đo đất 3 tầng</text>
-<ellipse cx="850" cy="780" rx="110.5" ry="38" fill="#eef6ee" stroke="#111" stroke-width="1.4"/>
-<text x="850.0" y="775.5" font-size="15" text-anchor="middle">Nhập kết quả phân tích</text>
-<text x="850.0" y="794.5" font-size="15" text-anchor="middle">lab ISO 17025</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1381" height="1150" viewBox="0 0 1381 1150" font-family="Inter, Segoe UI, Arial, sans-serif" fill="#111">
+<rect width="1381" height="1150" fill="#fff"/>
+<rect x="250" y="20" width="900" height="1100" fill="none" stroke="#111" stroke-width="1.5"/>
+<text x="700.0" y="50.0" font-size="18" text-anchor="middle" font-weight="700">Nền tảng WebGIS AIoT (giao diện máy tính)</text>
+<path d="M129.8 423.6L643.2 141.3" fill="none" stroke="#111" stroke-width="1.3"/>
+<path d="M132.1 428.8L624.2 256.5" fill="none" stroke="#111" stroke-width="1.3"/>
+<path d="M133.5 434.4L608.4 355.3" fill="none" stroke="#111" stroke-width="1.3"/>
+<path d="M133.8 444.1L334.7 468.5" fill="none" stroke="#111" stroke-width="1.3"/>
+<path d="M130.2 455.6L370.6 579.4" fill="none" stroke="#111" stroke-width="1.3"/>
+<path d="M1270.2 423.6L756.8 141.3" fill="none" stroke="#111" stroke-width="1.3"/>
+<path d="M1267.9 428.8L775.8 256.5" fill="none" stroke="#111" stroke-width="1.3"/>
+<path d="M1266.5 434.4L791.6 355.3" fill="none" stroke="#111" stroke-width="1.3"/>
+<path d="M1266.1 442.0L1058.8 454.2" fill="none" stroke="#111" stroke-width="1.3"/>
+<path d="M1268.2 452.1L1030.5 543.0" fill="none" stroke="#111" stroke-width="1.3"/>
+<path d="M1272.2 459.6L1007.4 646.5" fill="none" stroke="#111" stroke-width="1.3"/>
+<path d="M1289.1 472.2L1130.0 940.0L1061.7 940.0" fill="none" stroke="#111" stroke-width="1.3"/>
+<path d="M430.0 648.0L430.0 722.0" fill="none" stroke="#111" stroke-width="1.3" stroke-dasharray="7 5"/>
+<path d="M435.7 710.3L430.0 722.0L424.3 710.3" fill="none" stroke="#111" stroke-width="1.4"/>
+<text x="389.9" y="690.0" font-size="14" text-anchor="middle" font-style="italic">«include»</text>
+<path d="M865.8 922.3L724.0 895.7" fill="none" stroke="#111" stroke-width="1.3" stroke-dasharray="7 5"/>
+<path d="M734.4 903.5L724.0 895.7L736.5 892.3" fill="none" stroke="#111" stroke-width="1.4"/>
+<text x="798.8" y="893.3" font-size="14" text-anchor="middle" font-style="italic">«include»</text>
+<path d="M860.4 949.3L737.1 960.9" fill="none" stroke="#111" stroke-width="1.3" stroke-dasharray="7 5"/>
+<path d="M749.3 965.4L737.1 960.9L748.2 954.2" fill="none" stroke="#111" stroke-width="1.4"/>
+<text x="797.0" y="942.1" font-size="14" text-anchor="middle" font-style="italic">«include»</text>
+<path d="M960.0 772.0L960.0 718.0" fill="none" stroke="#111" stroke-width="1.3" stroke-dasharray="7 5"/>
+<path d="M954.3 729.7L960.0 718.0L965.7 729.7" fill="none" stroke="#111" stroke-width="1.4"/>
+<text x="999.8" y="750.0" font-size="14" text-anchor="middle" font-style="italic">«extend»</text>
+<path d="M768.5 555.8L899.5 490.3" fill="none" stroke="#111" stroke-width="1.3" stroke-dasharray="7 5"/>
+<path d="M886.5 490.4L899.5 490.3L891.6 500.5" fill="none" stroke="#111" stroke-width="1.4"/>
+<text x="820.9" y="501.9" font-size="14" text-anchor="middle" font-style="italic">«extend»</text>
+<g fill="none" stroke="#111" stroke-width="1.8"><circle cx="100" cy="412" r="13"/><path d="M100 425V462M77 440H123M100 462L81 492M100 462L119 492"/></g>
+<text x="100.0" y="514.0" font-size="15" text-anchor="middle" font-weight="700">Quản trị tỉnh</text>
+<g fill="none" stroke="#111" stroke-width="1.8"><circle cx="1300" cy="412" r="13"/><path d="M1300 425V462M1277 440H1323M1300 462L1281 492M1300 462L1319 492"/></g>
+<text x="1300.0" y="514.0" font-size="15" text-anchor="middle" font-weight="700">Khuyến nông</text>
+<ellipse cx="700" cy="110" rx="100.0" ry="38" fill="#eef6ee" stroke="#111" stroke-width="1.4"/>
+<text x="700.0" y="105.5" font-size="15" text-anchor="middle">Đăng nhập</text>
+<text x="700.0" y="124.5" font-size="15" text-anchor="middle">(phân quyền RBAC)</text>
+<ellipse cx="700" cy="230" rx="105.8" ry="38" fill="#eef6ee" stroke="#111" stroke-width="1.4"/>
+<text x="700.0" y="225.5" font-size="15" text-anchor="middle">Xem bản đồ dinh dưỡng</text>
+<text x="700.0" y="244.5" font-size="15" text-anchor="middle">đất 6 lớp và 08 trạm</text>
+<ellipse cx="700" cy="340" rx="100.0" ry="38" fill="#eef6ee" stroke="#111" stroke-width="1.4"/>
+<text x="700.0" y="335.5" font-size="15" text-anchor="middle">Xem bản đồ</text>
+<text x="700.0" y="354.5" font-size="15" text-anchor="middle">độ bất định</text>
+<ellipse cx="430" cy="480" rx="100.0" ry="38" fill="#eef6ee" stroke="#111" stroke-width="1.4"/>
+<text x="430.0" y="475.5" font-size="15" text-anchor="middle">Quản lý tài khoản</text>
+<text x="430.0" y="494.5" font-size="15" text-anchor="middle">và phân quyền</text>
+<ellipse cx="430" cy="610" rx="100.0" ry="38" fill="#eef6ee" stroke="#111" stroke-width="1.4"/>
+<text x="430.0" y="605.5" font-size="15" text-anchor="middle">Xuất dữ liệu</text>
+<text x="430.0" y="624.5" font-size="15" text-anchor="middle">nghiên cứu</text>
+<ellipse cx="430" cy="760" rx="104.5" ry="38" fill="#eef6ee" stroke="#111" stroke-width="1.4"/>
+<text x="430.0" y="755.5" font-size="15" text-anchor="middle">Ẩn danh hóa thông tin</text>
+<text x="430.0" y="774.5" font-size="15" text-anchor="middle">nông hộ</text>
+<ellipse cx="960" cy="460" rx="100.0" ry="38" fill="#eef6ee" stroke="#111" stroke-width="1.4"/>
+<text x="960.0" y="455.5" font-size="15" text-anchor="middle">Xem ảnh lá và</text>
+<text x="960.0" y="474.5" font-size="15" text-anchor="middle">nhật ký canh tác</text>
+<ellipse cx="960" cy="570" rx="100.0" ry="38" fill="#eef6ee" stroke="#111" stroke-width="1.4"/>
+<text x="960.0" y="565.5" font-size="15" text-anchor="middle">Theo dõi chuỗi đo</text>
+<text x="960.0" y="584.5" font-size="15" text-anchor="middle">IoT đã hiệu chuẩn</text>
+<ellipse cx="960" cy="680" rx="100.0" ry="38" fill="#eef6ee" stroke="#111" stroke-width="1.4"/>
+<text x="960.0" y="675.5" font-size="15" text-anchor="middle">Nhận cảnh báo</text>
+<text x="960.0" y="694.5" font-size="15" text-anchor="middle">ngưỡng vùng rễ</text>
+<ellipse cx="960" cy="810" rx="100.0" ry="38" fill="#eef6ee" stroke="#111" stroke-width="1.4"/>
+<text x="960.0" y="805.5" font-size="15" text-anchor="middle">Cảnh báo nguy cơ</text>
+<text x="960.0" y="824.5" font-size="15" text-anchor="middle">bệnh rễ hồ tiêu</text>
+<ellipse cx="960" cy="940" rx="101.7" ry="47" fill="#eef6ee" stroke="#111" stroke-width="1.4"/>
+<text x="960.0" y="926.0" font-size="15" text-anchor="middle">Xem khuyến nghị liều</text>
+<text x="960.0" y="945.0" font-size="15" text-anchor="middle">bón</text>
+<text x="960.0" y="964.0" font-size="15" text-anchor="middle">theo cây, giai đoạn</text>
+<ellipse cx="640" cy="880" rx="100.0" ry="29" fill="#eef6ee" stroke="#111" stroke-width="1.4"/>
+<text x="640.0" y="885.0" font-size="15" text-anchor="middle">Giải thích SHAP</text>
+<ellipse cx="640" cy="970" rx="100.0" ry="38" fill="#eef6ee" stroke="#111" stroke-width="1.4"/>
+<text x="640.0" y="965.5" font-size="15" text-anchor="middle">Kiểm tra rào chắn</text>
+<text x="640.0" y="984.5" font-size="15" text-anchor="middle">nông học</text>
+<ellipse cx="700" cy="590" rx="100.0" ry="47" fill="#eef6ee" stroke="#111" stroke-width="1.4"/>
+<text x="700.0" y="576.0" font-size="15" text-anchor="middle">Đối chiếu lá vàng hồ</text>
+<text x="700.0" y="595.0" font-size="15" text-anchor="middle">tiêu</text>
+<text x="700.0" y="614.0" font-size="15" text-anchor="middle">với số đo đất 3 tầng</text>
 </svg>
