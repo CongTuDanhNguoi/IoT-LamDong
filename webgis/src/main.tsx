@@ -13,6 +13,7 @@ import { get, getSession, setSession, useApi } from './api.ts'
 import type { Session } from './api.ts'
 import './styles.css'
 import './auth.css'
+import './brand.css'
 
 // Tab theo vai trò, lấy từ sơ đồ use case web-final.
 const TABS_BY_ROLE: Record<string, [Tab, string][]> = {
@@ -40,7 +41,7 @@ function WebApp({ session, onLogout }: { session: Session; onLogout: () => void 
   return (
     <>
       <header>
-        <h1>WebGIS dinh dưỡng đất <span>Lâm Đồng</span></h1>
+        <h1><img className="brand-logo" src="/brand/remit-logo.png" alt="Logo Viện REMIT" /> <span>WebGIS dinh dưỡng đất Lâm Đồng</span></h1>
         <nav aria-label="Chức năng">
           {tabs.map(([key, label]) => (
             <button key={key} className="tab" aria-current={tab === key ? 'page' : undefined} onClick={() => setTab(key)}>{label}</button>
@@ -50,7 +51,7 @@ function WebApp({ session, onLogout }: { session: Session; onLogout: () => void 
           <label className="picker">
             Đang xem trạm
             <select value={station.id} onChange={(e) => setStation(STATIONS.find((s) => s.id === e.target.value)!)}>
-              {STATIONS.map((s) => <option key={s.id} value={s.id}>{s.id} · {s.name} · {CROPS[s.crop]}</option>)}
+              {STATIONS.map((s) => <option key={s.id} value={s.id}>{s.id}, {s.name}, {CROPS[s.crop]}</option>)}
             </select>
           </label>
         )}

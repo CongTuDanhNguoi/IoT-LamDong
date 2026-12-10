@@ -114,7 +114,7 @@ function Home({ garden, onDiary, onWhy, onAlerts, onRegion }: { garden: Garden; 
     <>
       <Hero title={garden.name} line="Máy đo trong vườn đang chạy" />
       {!!garden.alerts?.length && (
-        <button className="btn alarm" onClick={onAlerts}>⚠ Có {garden.alerts.length} cảnh báo. Bấm để xem</button>
+        <button className="btn alarm" onClick={onAlerts}>Có {garden.alerts.length} cảnh báo. Xem ngay</button>
       )}
       {!garden.advice && <SoilSummary garden={garden} />}
       {garden.advice && (
@@ -174,7 +174,7 @@ function Leaf() {
     <>
       <p>Chụp gần một chiếc lá bị bệnh, chỗ đủ sáng.</p>
       <label className="btn file shoot">
-        {preview ? '📷 Chụp lại' : '📷 Chụp ảnh lá'}
+        {preview ? 'Chụp lại' : 'Chụp ảnh lá'}
         <input type="file" accept="image/*" capture="environment" disabled={busy} onChange={(e) => { const f = e.target.files?.[0]; if (f) pick(f); e.target.value = '' }} />
       </label>
       {preview && <img className="leaf" src={preview} alt="Ảnh lá vừa chụp" />}
@@ -191,8 +191,6 @@ function Leaf() {
     </>
   )
 }
-
-const QUICK = ['Nhớ khơi rãnh trước mưa', 'Chưa nên bón, chờ đất ráo', 'Chụp thêm ảnh lá giúp cán bộ']
 
 // Hỗ trợ từ xa: cán bộ gửi lời nhắn, nông hộ đọc.
 function Support({ officer }: { officer: boolean }) {
@@ -216,10 +214,8 @@ function Support({ officer }: { officer: boolean }) {
       <h2>{officer ? 'Hỗ trợ nông hộ từ xa' : 'Cán bộ nhắn bà con'}</h2>
       {officer && (
         <form className="entry" onSubmit={send}>
-          <div className="chips" role="group" aria-label="Câu viết sẵn">
-            {QUICK.map((q) => <button type="button" key={q} className="chip" onClick={() => setText(q)}>{q}</button>)}
-          </div>
-          <label>Lời nhắn
+          <p className="sub">Lời nhắn này hiện cho nông hộ của vườn demo, không gửi riêng cho ai.</p>
+          <label>Nội dung
             <textarea required maxLength={500} rows={2} value={text} onChange={(e) => setText(e.target.value)} />
           </label>
           <button className="btn">Gửi lời nhắn</button>
@@ -277,7 +273,7 @@ function Diary({ role }: { role: string }) {
           <div className="two" role="group" aria-label="Việc đã làm">
             {['Bón phân', 'Tưới nước'].map((k) => (
               <button type="button" key={k} className={kind === k ? 'btn' : 'btn ghost'} aria-pressed={kind === k} onClick={() => setKind(k)}>
-                {kind === k && '✓ '}{k}
+                {k}
               </button>
             ))}
           </div>
@@ -285,14 +281,14 @@ function Diary({ role }: { role: string }) {
             <textarea required maxLength={300} rows={3} value={note} onChange={(e) => setNote(e.target.value)} placeholder={kind === 'Bón phân' ? 'Ví dụ: bón 100 kg NPK, 20 kg vôi' : 'Ví dụ: tưới 2 tiếng buổi sáng'} />
           </label>
           <button className="btn" disabled={busy}>{busy ? 'Đang gửi…' : 'Gửi cho cán bộ xem'}</button>
-          {sent && <p role="status" className="state approved">✓ Đã gửi. Cán bộ sẽ xem.</p>}
+          {sent && <p role="status" className="state approved">Đã gửi. Cán bộ sẽ xem.</p>}
         </form>
       )}
       {!officer && <Support officer={false} />}
 
       {(failed || error) && <p role="alert">{failed || error}</p>}
       {shown?.length === 0 && (officer
-        ? <section className="card empty"><h2>{filter === 'pending' ? '✓ Không còn gì chờ duyệt' : 'Chưa có ghi chép nào'}</h2><p className="sub">Nông hộ gửi nhật ký thì sẽ hiện ở đây.</p></section>
+        ? <section className="card empty"><h2>{filter === 'pending' ? 'Không còn gì chờ duyệt' : 'Chưa có ghi chép nào'}</h2><p className="sub">Nông hộ gửi nhật ký thì sẽ hiện ở đây.</p></section>
         : <p className="sub">Bà con chưa ghi gì.</p>)}
       {shown?.map((x) => (
         <article key={x.id} className="card">
@@ -351,11 +347,16 @@ function Shell({ session, tab, setTab, tabs, title, count, onLogout, children }:
 }) {
   return (
     <div className="farm">
+      <header className="farm-top">
+        <img className="brand-logo" src="/brand/remit-logo.png" alt="Logo Viện REMIT" />
+        <b>Smart Farm</b>
+        <span>Lâm Đồng</span>
+      </header>
       <div className="farm-body" key={tab}>
         {title && <h1 className="title">{title}</h1>}
         <div className="stack">
           {children}
-          <p className="sub foot">{session.name} · Số liệu trong bản demo là giả lập.</p>
+          <p className="sub foot">{session.name}. Số liệu trong bản demo là giả lập.</p>
           <button className="btn ghost" onClick={() => confirm('Thoát khỏi app? Lần sau phải nhập lại mật khẩu.') && onLogout()}>Đăng xuất</button>
         </div>
       </div>

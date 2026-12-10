@@ -357,7 +357,7 @@ export default function App() {
   )
 }
 
-const GREEN = '#12603f'
+const GREEN = '#2e8102'
 const s = StyleSheet.create({
   screen: { flex: 1, backgroundColor: '#f4f5f0' },
   header: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', backgroundColor: '#fff', padding: 16, borderBottomWidth: 1, borderColor: '#dde2da' },
@@ -370,7 +370,7 @@ const s = StyleSheet.create({
   h2: { fontSize: 17, fontWeight: '700', color: '#14201a', marginTop: 4 },
   card: { backgroundColor: '#fff', borderRadius: 10, borderWidth: 1, borderColor: '#dde2da', padding: 14, gap: 6 },
   cardBad: { backgroundColor: '#fdf3f2', borderColor: '#eab7b3' },
-  cardOn: { borderColor: GREEN, borderWidth: 2, backgroundColor: '#e3f0e8' },
+  cardOn: { borderColor: GREEN, borderWidth: 2, backgroundColor: '#e9f4df' },
   title: { fontSize: 15, fontWeight: '700', color: '#14201a' },
   text: { fontSize: 14, color: '#14201a', lineHeight: 20, flexShrink: 1 },
   muted: { fontSize: 13, color: '#5a6860' },

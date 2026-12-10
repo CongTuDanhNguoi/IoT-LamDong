@@ -120,3 +120,14 @@
 .msg { display: grid; background: var(--bg); border-radius: 12px; padding: 10px 12px; }
 .remind { display: grid; gap: 8px; padding-left: 20px; }
 .remind li { list-style: disc; }
+
+/* Giao diện trung tính, không trang trí: thẻ trắng viền mỏng, không khối xanh lớn. */
+.farm .card.focus { background: #fff; color: var(--ink); border-color: var(--line); border-left: 5px solid var(--accent); }
+.farm .card.focus h2 { color: var(--ink); }
+.farm .card.focus .sub, .farm .card.focus .pill { color: var(--muted); }
+.farm .todo li::before { background: none; color: var(--accent); border: 2px solid var(--accent); font-size: 15px; }
+.farm .card.focus .todo li::before { background: none; color: var(--accent); }
+.farm .btn.alarm { background: #fff; color: var(--danger); border: 2px solid var(--danger); }
+.farm .btn.alarm:hover { background: #fdf3f2; }
+.farm .card.focus .btn.ghost { background: #fff; border-color: var(--line); color: var(--accent); }
+.farm .counts button[aria-pressed='true'] { border-width: 2px; }

@@ -1,0 +1,179 @@
+/*
+ * Giao diện thương hiệu REMIT, dùng chung cho WebGIS và /app.
+ * Màu lấy từ thuyết minh (bìa và slide R04): xanh đậm #0B5311, xanh chính #2E8102, xanh nhạt #BCDDA6.
+ * File này nạp sau cùng nên ghi đè các quy tắc cũ; không đổi tên class để logic và sơ đồ không lệch.
+ */
+:root {
+  --bg: #f3f5f1;
+  --surface: #ffffff;
+  --ink: #17261c;
+  --muted: #4f5d53;
+  --line: #d3dbcf;
+  --accent: #2e8102;
+  --accent-deep: #0b5311;
+  --accent-soft: #e9f4df;
+  --accent-tint: #bcdda6;
+  --warn: #8a5300;
+  --danger: #b3261e;
+  --focus: #f2b233;
+  --radius: 8px;
+  font-size: 16px;
+  line-height: 1.5;
+  font-family: 'Be Vietnam Pro', system-ui, sans-serif;
+}
+body { background: var(--bg); color: var(--ink); }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+
+/* Chữ: một họ chữ, cỡ rõ ràng, không viết hoa cả nhãn, không ký hiệu trang trí. */
+h1 { font-size: 22px; font-weight: 700; letter-spacing: 0; line-height: 1.25; }
+h2 { font-size: 18px; font-weight: 600; line-height: 1.3; }
+h3 { font-size: 16px; font-weight: 600; }
+.muted, .sub { color: var(--muted); }
+
+/* Logo REMIT: nền trắng tròn để nổi trên đầu trang xanh đậm. */
+.brand-logo { width: 44px; height: 44px; border-radius: 50%; background: #fff; padding: 2px; flex: none; object-fit: contain; }
+.brand-logo.big { width: 72px; height: 72px; margin: 0 auto; display: block; }
+
+/* Đầu trang web: thanh xanh đậm, logo, tên, các mục chức năng. */
+header {
+  background: var(--accent-deep);
+  color: #fff;
+  border-bottom: 0;
+  padding: 12px 24px;
+  gap: 10px 24px;
+}
+header h1 { color: #fff; font-size: 18px; display: flex; align-items: center; gap: 12px; }
+header h1 span { color: var(--accent-tint); font-weight: 500; }
+header .tab { color: rgba(255, 255, 255, 0.88); border-radius: 6px; min-height: 44px; padding: 10px 14px; }
+header .tab:hover { background: rgba(255, 255, 255, 0.12); color: #fff; }
+header .tab[aria-current] { background: #fff; color: var(--accent-deep); font-weight: 600; }
+header :focus-visible { outline-color: var(--focus); }
+header .who { color: rgba(255, 255, 255, 0.92); }
+header .who .tab { border: 1px solid rgba(255, 255, 255, 0.55); }
+header .picker { color: rgba(255, 255, 255, 0.92); }
+header .picker select { background: #fff; color: var(--ink); border-color: transparent; min-height: 44px; }
+header .who .tab:hover { background: rgba(255, 255, 255, 0.14); }
+
+main { background: transparent; }
+main > .panel + .panel { margin-top: 16px; }
+
+/* Thẻ và khung: nền trắng, viền mỏng, bo góc vừa, không bóng. */
+.panel, .card, .farm .card, .login-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  box-shadow: none;
+}
+.panel { padding: 20px; }
+
+/* Nút: một kiểu chính, một kiểu phụ, vùng bấm tối thiểu 44px. */
+.btn, .farm .btn {
+  background: var(--accent);
+  color: #fff;
+  border: 1px solid var(--accent);
+  border-radius: var(--radius);
+  min-height: 44px;
+  padding: 10px 18px;
+  font-weight: 600;
+  box-shadow: none;
+}
+.btn:hover, .farm .btn:hover { background: var(--accent-deep); border-color: var(--accent-deep); }
+.btn:disabled { opacity: 0.6; cursor: default; }
+.btn.ghost, .farm .btn.ghost {
+  background: #fff;
+  color: var(--accent-deep);
+  border: 1px solid var(--line);
+}
+.btn.ghost:hover, .farm .btn.ghost:hover { background: var(--accent-soft); border-color: var(--accent-tint); }
+
+/* Ô nhập: viền rõ, nhãn luôn nhìn thấy. */
+input, select, textarea { font: inherit; }
+.login-card input, .panel input, .panel select, .panel textarea, .entry input, .entry select, .table select {
+  border: 1px solid #8a968a;
+  border-radius: var(--radius);
+  min-height: 44px;
+  padding: 10px 12px;
+}
+.login-card input:focus, .panel input:focus, .panel select:focus, .panel textarea:focus {
+  border-color: var(--accent-deep);
+  outline: 3px solid var(--focus);
+  outline-offset: 0;
+}
+
+/* Bảng: dòng kẻ mảnh, tiêu đề đậm, không tô màu xen kẽ. */
+.table th { font-weight: 600; color: var(--muted); font-size: 14px; border-bottom: 2px solid var(--line); }
+.table td { border-bottom: 1px solid #e4e9e1; }
+
+/* Chip và mục chọn: viền, không đổ màu lớn. */
+.chip, .farm .chip { border: 1px solid var(--line); background: #fff; border-radius: 999px; min-height: 44px; }
+.chip[aria-pressed='true'], .chip[aria-current], .chip.on { border-color: var(--accent); background: var(--accent-soft); color: var(--accent-deep); font-weight: 600; }
+
+/* Đăng nhập: thẻ trắng có dải xanh đậm phía trên, logo ở giữa. */
+.login { background: var(--bg); }
+.login-card { border-top: 6px solid var(--accent-deep); padding: 28px 24px; gap: 16px; text-align: left; }
+.login-card h1 { text-align: center; font-size: 20px; }
+.login-card .btn { width: 100%; }
+
+/* Thanh chân trang chỉ ghi chú nguồn dữ liệu, không trang trí. */
+footer { color: var(--muted); border-top: 1px solid var(--line); background: #fff; }
+
+/* App nông hộ /app: đầu trang xanh có logo, thanh tab dưới màn hình rõ ràng. */
+.farm-top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--accent-deep);
+  color: #fff;
+  padding: 10px 16px;
+  border: 0;
+}
+.farm-top b { font-size: 17px; font-weight: 700; }
+.farm-top span { color: var(--accent-tint); font-size: 14px; }
+.farm-tabs {
+  background: #fff;
+  border-top: 1px solid var(--line);
+  box-shadow: none;
+  padding-bottom: env(safe-area-inset-bottom, 0);
+}
+.farm-tabs button { color: var(--muted); }
+.farm-tabs button[aria-current] { color: var(--accent-deep); font-weight: 600; box-shadow: inset 0 3px 0 var(--accent); border-radius: 0; background: transparent; }
+.farm-tabs button[aria-current] .icon { color: var(--accent-deep); }
+
+/* Ảnh vườn thật: ô vuông, không phủ màu. */
+.farm .hero { position: static; height: auto; color: var(--ink); display: flex; align-items: center; gap: 14px; padding: 0; }
+.farm .hero::before, .farm .hero::after { display: none; }
+.farm .hero img { position: static; width: 84px; height: 84px; object-fit: cover; border-radius: 12px; flex: none; }
+.farm .hero h1 { color: var(--ink); font-size: 22px; }
+.farm .hero .live { color: var(--muted); }
+
+/* Trạng thái đạt và cần chú ý: chữ và nền nhẹ, không tô đặc. */
+.dot-ok { background: var(--accent); }
+.dot-bad { background: var(--danger); }
+.guards .ok b, .good { color: var(--accent-deep); }
+.note { border-left-width: 4px; }
+/* Chữ tiêu đề nằm cạnh ảnh, không đè lên ảnh và không có lớp phủ tối. */
+.farm .hero > div { position: static; inset: auto; background: none; padding: 0; justify-content: center; gap: 2px; }
+
+/* Lớp cao cấp: nhiều khoảng trắng hơn, chữ số căn đều, đăng nhập có ảnh vườn thật. */
+h1 { letter-spacing: -0.01em; }
+.panel, .card, .farm .card { padding: 24px; }
+.farm .card { padding: 20px 20px 22px; }
+.gauge b, .dose b, .counts b, .farm .big b, .region-doses b { font-variant-numeric: tabular-nums; letter-spacing: -0.01em; }
+.farm .card h2, .farm .card h3 { font-weight: 600; }
+.farm .sub, .farm .muted { color: var(--muted); }
+.farm-tabs { padding-top: 6px; }
+header { padding: 14px 28px; }
+
+@media (min-width: 901px) {
+  .login { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); place-items: stretch; padding: 0; min-height: 100vh; }
+  .login::before { content: ''; background: url('/vuon.jpg') center 35% / cover no-repeat; min-height: 100vh; }
+  .login-card { align-self: center; justify-self: center; width: min(400px, 88%); border: 0; border-top: 6px solid var(--accent-deep); box-shadow: 0 1px 2px rgba(23, 38, 28, 0.06); padding: 36px 32px; }
+}
+
+/* Ô tích không có viền riêng và không đổi màu khi bấm; chỉ hiện vòng khi dùng bàn phím. */
+input[type='checkbox'] { min-height: 0; width: 18px; height: 18px; padding: 0; border: 0; accent-color: var(--accent-deep); }
+.login-card input:focus, .panel input:focus, .panel select:focus, .panel textarea:focus { outline: 0; }
+.login-card input:focus-visible, .panel input:focus-visible, .panel select:focus-visible, .panel textarea:focus-visible {
+  outline: 3px solid var(--accent-tint);
+  outline-offset: 1px;
+}

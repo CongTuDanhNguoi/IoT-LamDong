@@ -44,6 +44,7 @@ export default function Login({ title, scope, onDone }: {
   return (
     <main className={`login ${scope}`}>
       <form className="login-card" onSubmit={submit}>
+        <img className="brand-logo big" src="/brand/remit-logo.png" alt="Logo Viện REMIT" />
         <h1>{title}</h1>
         <label>Tên đăng nhập
           <input autoComplete="username" autoCapitalize="none" autoCorrect="off" spellCheck={false} required value={username} onChange={(e) => setUsername(e.target.value)} />

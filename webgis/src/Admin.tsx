@@ -19,7 +19,7 @@ export function Accounts() {
     // select được điều khiển theo dữ liệu, nên bấm Huỷ thì tự giữ vai trò cũ.
     if (!confirm(`Đổi vai trò của ${username} thành "${ROLE_OPTIONS.find(([v]) => v === role)?.[1]}"?`)) return
     post(`/api/users/${username}/role`, { role }).then(
-      () => { setMsg(`✓ Đã đổi vai trò của ${username}.`); setVersion((v) => v + 1) },
+      () => { setMsg(`Đã đổi vai trò của ${username}.`); setVersion((v) => v + 1) },
       (err: ApiError) => setMsg(err.message),
     )
   }
@@ -27,7 +27,7 @@ export function Accounts() {
   const add = (e: FormEvent) => {
     e.preventDefault()
     post('/api/users', form).then(
-      () => { setCreated(`✓ Đã tạo tài khoản ${form.username}.`); setVersion((v) => v + 1); setForm({ ...form, username: '', password: '', name: '' }) },
+      () => { setCreated(`Đã tạo tài khoản ${form.username}.`); setVersion((v) => v + 1); setForm({ ...form, username: '', password: '', name: '' }) },
       (err: ApiError) => setCreated(err.message),
     )
   }
