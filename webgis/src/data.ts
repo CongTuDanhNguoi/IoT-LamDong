@@ -18,7 +18,7 @@ export type Station = Record<LayerKey | MetricKey, number> & {
   lng: number
   danger: boolean
 }
-export interface Layer { key: LayerKey; label: string; unit: string; min: number; max: number }
+export interface Layer { name: string; key: LayerKey; label: string; unit: string; min: number; max: number }
 export interface Metric { key: MetricKey; label: string; unit: string; lo: number; hi: number; digits: number }
 export interface Alert { stationId: string; stationName: string; metric: MetricKey; level: 'warn' | 'danger'; text: string; badDays: number }
 export interface Dose { el: Nutrient; practice: number; base: number; dose: number; saving: number; parts: { label: string; value: number }[] }
@@ -37,12 +37,12 @@ export const EXPANSION: [number, number][] = [[107.42, 11.28], [107.78, 11.3], [
 export const CROPS: Record<Crop, string> = { coffee: 'Cà phê', pepper: 'Hồ tiêu' }
 
 export const LAYERS: Layer[] = [
-  { key: 'ph', label: 'pH', unit: '', min: 4, max: 6.8 },
-  { key: 'om', label: 'OM', unit: '%', min: 2.5, max: 5 },
-  { key: 'n', label: 'N', unit: '%', min: 0.15, max: 0.29 },
-  { key: 'p', label: 'P', unit: 'mg/100g', min: 5, max: 28 },
-  { key: 'k', label: 'K', unit: 'mg/kg', min: 90, max: 195 },
-  { key: 'cec', label: 'CEC', unit: 'cmol/kg', min: 11, max: 16.5 },
+  { key: 'ph', name: 'Độ chua (pH)', label: 'pH', unit: '', min: 4, max: 6.8 },
+  { key: 'om', name: 'Chất hữu cơ', label: 'OM', unit: '%', min: 2.5, max: 5 },
+  { key: 'n', name: 'Đạm (N)', label: 'N', unit: '%', min: 0.15, max: 0.29 },
+  { key: 'p', name: 'Lân (P)', label: 'P', unit: 'mg/100g', min: 5, max: 28 },
+  { key: 'k', name: 'Kali (K)', label: 'K', unit: 'mg/kg', min: 90, max: 195 },
+  { key: 'cec', name: 'Giữ phân (CEC)', label: 'CEC', unit: 'cmol/kg', min: 11, max: 16.5 },
 ]
 
 const RAMP = ['#f3e7c4', '#cfd89a', '#93bf7c', '#519b66', '#1f6f50', '#0c4636']

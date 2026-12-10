@@ -25,6 +25,7 @@ export default function Login({ title, scope, onDone }: {
   const [password, setPassword] = useState('')
   const [error, setError] = useState('')
   const [busy, setBusy] = useState(false)
+  const [show, setShow] = useState(false)
 
   const submit = (e: FormEvent) => {
     e.preventDefault()
@@ -41,15 +42,16 @@ export default function Login({ title, scope, onDone }: {
   const demo = DEMO.filter(([, , , role]) => SCOPE_ROLES[scope].includes(role))
 
   return (
-    <main className="login">
+    <main className={`login ${scope}`}>
       <form className="login-card" onSubmit={submit}>
         <h1>{title}</h1>
         <label>Tên đăng nhập
-          <input autoComplete="username" required value={username} onChange={(e) => setUsername(e.target.value)} />
+          <input autoComplete="username" autoCapitalize="none" autoCorrect="off" spellCheck={false} required value={username} onChange={(e) => setUsername(e.target.value)} />
         </label>
         <label>Mật khẩu
-          <input type="password" autoComplete="current-password" required value={password} onChange={(e) => setPassword(e.target.value)} />
+          <input type={show ? 'text' : 'password'} autoComplete="current-password" required value={password} onChange={(e) => setPassword(e.target.value)} />
         </label>
+        <label className="show"><input type="checkbox" checked={show} onChange={(e) => setShow(e.target.checked)} /> Hiện mật khẩu</label>
         {error && <p role="alert" className="err">{error}</p>}
         <button className="btn" disabled={busy}>{busy ? 'Đang vào…' : 'Đăng nhập'}</button>
         <details>

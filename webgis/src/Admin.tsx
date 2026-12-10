@@ -12,19 +12,23 @@ export function Accounts() {
   const [version, setVersion] = useState(0)
   const [form, setForm] = useState({ username: '', password: '', name: '', role: 'htx' })
   const [msg, setMsg] = useState('')
+  const [created, setCreated] = useState('')
   const { data, error } = useApi<User[]>(`/api/users?v=${version}`)
 
-  const setRole = (username: string, role: string) =>
+  const setRole = (username: string, role: string) => {
+    // select được điều khiển theo dữ liệu, nên bấm Huỷ thì tự giữ vai trò cũ.
+    if (!confirm(`Đổi vai trò của ${username} thành "${ROLE_OPTIONS.find(([v]) => v === role)?.[1]}"?`)) return
     post(`/api/users/${username}/role`, { role }).then(
-      () => { setMsg(`Đã đổi vai trò của ${username}.`); setVersion((v) => v + 1) },
+      () => { setMsg(`✓ Đã đổi vai trò của ${username}.`); setVersion((v) => v + 1) },
       (err: ApiError) => setMsg(err.message),
     )
+  }
 
   const add = (e: FormEvent) => {
     e.preventDefault()
     post('/api/users', form).then(
-      () => { setMsg('Đã tạo tài khoản.'); setVersion((v) => v + 1); setForm({ ...form, username: '', password: '', name: '' }) },
-      (err: ApiError) => setMsg(err.message),
+      () => { setCreated(`✓ Đã tạo tài khoản ${form.username}.`); setVersion((v) => v + 1); setForm({ ...form, username: '', password: '', name: '' }) },
+      (err: ApiError) => setCreated(err.message),
     )
   }
 
@@ -32,6 +36,7 @@ export function Accounts() {
     <>
       <section className="panel">
         <h2>Tài khoản và phân quyền</h2>
+        {msg && <p role="status" className="verdict">{msg}</p>}
         {error && <p role="alert">{error}</p>}
         {data && (
           <table className="table">
@@ -51,12 +56,11 @@ export function Accounts() {
             </tbody>
           </table>
         )}
-        {msg && <p role="status" className="muted">{msg}</p>}
       </section>
       <form className="panel" onSubmit={add}>
         <h2>Cấp tài khoản mới</h2>
         <div className="grid-form">
-          <label>Tên đăng nhập<input required pattern="[a-z0-9._-]+" value={form.username} onChange={(e) => setForm({ ...form, username: e.target.value })} /></label>
+          <label>Tên đăng nhập (không dấu, viết liền)<input required pattern="[a-z0-9._-]+" value={form.username} onChange={(e) => setForm({ ...form, username: e.target.value })} /></label>
           <label>Mật khẩu (tối thiểu 6 ký tự)<input required minLength={6} value={form.password} onChange={(e) => setForm({ ...form, password: e.target.value })} /></label>
           <label>Họ tên<input required value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} /></label>
           <label>Vai trò
@@ -66,6 +70,7 @@ export function Accounts() {
           </label>
         </div>
         <button className="btn">Tạo tài khoản</button>
+        {created && <p role="status" className="muted">{created}</p>}
       </form>
     </>
   )

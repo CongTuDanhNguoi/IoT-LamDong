@@ -21,10 +21,10 @@ interface Garden extends Station {
 }
 interface Message { id: number; time: string; from: string; text: string }
 interface Entry { id: number; time: string; kind: string; note: string; status: 'pending' | 'approved' | 'rejected'; comment: string }
-interface RegionData { cluster: number; crop: Crop; stations: number; soil: Record<string, number>; doses: { el: string; dose: number; saving: number }[]; guards: string[] }
+interface RegionData { cluster: number; crop: Crop; stations: number; soil: Record<(typeof GAUGES)[number]['key'], number>; doses: { el: string; dose: number; saving: number }[]; guards: string[] }
 interface LeafResult { symptoms: string[]; severity: number; model: string; time: string; crossCheck?: string[] }
 
-type FarmTab = 'garden' | 'alerts' | 'advice' | 'leaf' | 'diary' | 'region'
+type FarmTab = 'garden' | 'alerts' | 'advice' | 'leaf' | 'diary' | 'support' | 'region'
 
 // Biểu tượng nét đơn cho thanh điều hướng.
 const ICON: Record<FarmTab, [string, string]> = {
@@ -34,12 +34,13 @@ const ICON: Record<FarmTab, [string, string]> = {
   leaf: ['Ảnh lá', 'M12 3c4 4 6 7 6 11a6 6 0 0 1-12 0c0-4 2-7 6-11z'],
   // Vùng là bảng khuyến cáo theo vùng cho nông hộ không lắp trạm.
   diary: ['Nhật ký', 'M6 3h12v18H6zM9 8h6M9 12h6M9 16h4'],
+  support: ['Nhắn tin', 'M4 5h16v11H10l-5 4v-4H4z'],
   region: ['Vùng', 'M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11zm0-8a3 3 0 1 0 0-6 3 3 0 0 0 0 6z'],
 }
 const TABS_BY_ROLE: Record<string, FarmTab[]> = {
   nh: ['garden', 'alerts', 'advice', 'leaf', 'diary', 'region'],
   htx: ['garden', 'region'],
-  kn: ['diary', 'region'],
+  kn: ['diary', 'support', 'region'],
 }
 const FARM_ROLES = Object.keys(TABS_BY_ROLE)
 const STATUS = { pending: 'Đang chờ cán bộ xem', approved: 'Cán bộ đã duyệt', rejected: 'Cần sửa lại' }
@@ -53,23 +54,72 @@ const GAUGES = [
   { key: 'temp', label: 'Nhiệt độ đất', unit: '°C', digits: 1, min: 10, max: 38, lo: 18, hi: 28, low: 'Lạnh', high: 'Nóng' },
 ] as const
 
-function Home({ garden, onDiary, onWhy }: { garden: Garden; onDiary: () => void; onWhy: () => void }) {
+const rate = (g: (typeof GAUGES)[number], v: number) => (v < g.lo ? g.low : v > g.hi ? g.high : 'Tốt')
+
+function Gauges({ soil }: { soil: Record<(typeof GAUGES)[number]['key'], number> }) {
+  return (
+    <dl className="gauges">
+      {GAUGES.map((g) => {
+        const v = soil[g.key]
+        const state = rate(g, v)
+        const at = (x: number) => `${Math.max(0, Math.min(1, (x - g.min) / (g.max - g.min))) * 100}%`
+        return (
+          <div key={g.key} className={state === 'Tốt' ? 'gauge' : 'gauge off'}>
+            <dt>{g.label}</dt>
+            <dd>
+              <b>{vi(v, g.digits)}<small> {g.unit}</small></b>
+              <span>{state}</span>
+            </dd>
+            <dd className="bar" aria-hidden="true">
+              <i className="good" style={{ left: at(g.lo), right: `calc(100% - ${at(g.hi)})` }} />
+              <i className="mark" style={{ left: at(v) }} />
+            </dd>
+          </div>
+        )
+      })}
+    </dl>
+  )
+}
+
+// HTX không có khuyến nghị, nên tóm tắt chính các chỉ số đất thành một câu đọc ngay được.
+function SoilSummary({ garden }: { garden: Garden }) {
+  const off = GAUGES.filter((g) => rate(g, garden[g.key]) !== 'Tốt')
+  return (
+    <section className="card focus">
+      <h2>{off.length ? `${off.length} chỉ số đất cần để ý` : 'Đất đang tốt'}</h2>
+      <p className="big"><b>{GAUGES.length - off.length}/{GAUGES.length}</b> chỉ số ở mức tốt</p>
+      {off.length > 0 && (
+        <ul className="offs">
+          {off.map((g) => <li key={g.key}><span>{g.label}</span><b>{rate(g, garden[g.key])}</b></li>)}
+        </ul>
+      )}
+    </section>
+  )
+}
+
+function Hero({ title, line }: { title: string; line: string }) {
+  return (
+    <div className="hero">
+      <img src="/vuon.jpg" alt="Nhóm nghiên cứu khảo sát vườn cà phê" />
+      <div>
+        <h1>{title}</h1>
+        <p className="live">{line}</p>
+      </div>
+    </div>
+  )
+}
+
+function Home({ garden, onDiary, onWhy, onAlerts, onRegion }: { garden: Garden; onDiary: () => void; onWhy: () => void; onAlerts: () => void; onRegion: () => void }) {
   return (
     <>
-      <div className="hero">
-        <img src="/vuon.jpg" alt="Nhóm nghiên cứu khảo sát vườn cà phê" />
-        <div>
-          <p>REMIT AIoT · Smart Farm</p>
-          <h1>{garden.name}</h1>
-          <p className="live">{garden.station} đang đo, số đã chỉnh theo lab</p>
-        </div>
-      </div>
+      <Hero title={garden.name} line="Máy đo trong vườn đang chạy" />
+      {!!garden.alerts?.length && (
+        <button className="btn alarm" onClick={onAlerts}>⚠ Có {garden.alerts.length} cảnh báo. Bấm để xem</button>
+      )}
+      {!garden.advice && <SoilSummary garden={garden} />}
       {garden.advice && (
         <section className="card focus">
-          <div className="card-head">
-            <h2>Việc cần làm</h2>
-            <span className="pill">Độ chắc {garden.confidence}% (giả lập)</span>
-          </div>
+          <h2>Việc cần làm</h2>
           <ol className="todo">{garden.advice.map((a) => <li key={a}>{a}</li>)}</ol>
           <button className="btn ghost" onClick={onWhy}>Vì sao lại thế?</button>
         </section>
@@ -80,26 +130,7 @@ function Home({ garden, onDiary, onWhy }: { garden: Garden; onDiary: () => void;
           <h2>Đất vườn hôm nay</h2>
           <span className="sub">Sâu 0–20 cm</span>
         </div>
-        <dl className="gauges">
-          {GAUGES.map((g) => {
-            const v = garden[g.key]
-            const state = v < g.lo ? g.low : v > g.hi ? g.high : 'Tốt'
-            const at = (x: number) => `${Math.max(0, Math.min(1, (x - g.min) / (g.max - g.min))) * 100}%`
-            return (
-              <div key={g.key} className={state === 'Tốt' ? 'gauge' : 'gauge off'}>
-                <dt>{g.label}</dt>
-                <dd>
-                  <b>{vi(v, g.digits)}<small> {g.unit}</small></b>
-                  <span>{state}</span>
-                </dd>
-                <dd className="bar" aria-hidden="true">
-                  <i className="good" style={{ left: at(g.lo), right: `calc(100% - ${at(g.hi)})` }} />
-                  <i className="mark" style={{ left: at(v) }} />
-                </dd>
-              </div>
-            )
-          })}
-        </dl>
+        <Gauges soil={garden} />
       </section>
 
       {garden.leaf && (
@@ -109,7 +140,9 @@ function Home({ garden, onDiary, onWhy }: { garden: Garden; onDiary: () => void;
         </section>
       )}
 
-      {garden.advice && <button className="btn" onClick={onDiary}>Ghi lại việc vừa làm</button>}
+      {garden.advice
+        ? <button className="btn" onClick={onDiary}>Ghi lại việc vừa làm</button>
+        : <button className="btn" onClick={onRegion}>Xem khuyến cáo bón phân theo vùng</button>}
     </>
   )
 }
@@ -126,6 +159,7 @@ function Leaf() {
     reader.onload = () => {
       const url = String(reader.result)
       setPreview(url)
+      setResult(null)
       setBusy(true)
       setError('')
       post<LeafResult>('/api/leaf/analyze', { station_id: 'L1', image_b64: url.split(',')[1] }).then(
@@ -138,24 +172,27 @@ function Leaf() {
 
   return (
     <>
-      <label className="btn ghost file">
-        Chụp hoặc chọn ảnh lá
-        <input type="file" accept="image/*" capture="environment" onChange={(e) => { const f = e.target.files?.[0]; if (f) pick(f) }} />
+      <p>Chụp gần một chiếc lá bị bệnh, chỗ đủ sáng.</p>
+      <label className="btn file shoot">
+        {preview ? '📷 Chụp lại' : '📷 Chụp ảnh lá'}
+        <input type="file" accept="image/*" capture="environment" disabled={busy} onChange={(e) => { const f = e.target.files?.[0]; if (f) pick(f); e.target.value = '' }} />
       </label>
       {preview && <img className="leaf" src={preview} alt="Ảnh lá vừa chụp" />}
       {busy && <p className="sub" role="status">Đang phân tích ảnh…</p>}
       {error && <p role="alert">{error}</p>}
       {result && (
         <section className="card">
-          <h2>Kết quả thử</h2>
-          <p>Có thể là: {result.symptoms.join(', ')}. Mức {result.severity}%.</p>
+          <h2>Kết quả: {result.symptoms.join(', ')}</h2>
+          {result.severity > 0 && <p>Mức độ: {result.severity}%</p>}
           {result.crossCheck?.map((w) => <p key={w}>{w}</p>)}
-          <p className="sub">Đây là kết quả thử để xem luồng chạy, chưa phải chẩn đoán thật. Cán bộ sẽ kiểm tra lại.</p>
+          <p className="sub">Đây là kết quả thử, chưa phải chẩn đoán thật. Hỏi cán bộ trước khi phun thuốc.</p>
         </section>
       )}
     </>
   )
 }
+
+const QUICK = ['Nhớ khơi rãnh trước mưa', 'Chưa nên bón, chờ đất ráo', 'Chụp thêm ảnh lá giúp cán bộ']
 
 // Hỗ trợ từ xa: cán bộ gửi lời nhắn, nông hộ đọc.
 function Support({ officer }: { officer: boolean }) {
@@ -179,6 +216,9 @@ function Support({ officer }: { officer: boolean }) {
       <h2>{officer ? 'Hỗ trợ nông hộ từ xa' : 'Cán bộ nhắn bà con'}</h2>
       {officer && (
         <form className="entry" onSubmit={send}>
+          <div className="chips" role="group" aria-label="Câu viết sẵn">
+            {QUICK.map((q) => <button type="button" key={q} className="chip" onClick={() => setText(q)}>{q}</button>)}
+          </div>
           <label>Lời nhắn
             <textarea required maxLength={500} rows={2} value={text} onChange={(e) => setText(e.target.value)} />
           </label>
@@ -186,7 +226,8 @@ function Support({ officer }: { officer: boolean }) {
         </form>
       )}
       {(failed || error) && <p role="alert">{failed || error}</p>}
-      {data?.map((m) => <p key={m.id}>{m.text} <span className="sub">{m.from}, {m.time}</span></p>)}
+      {officer && !!data?.length && <h3>Đã gửi</h3>}
+      {data?.map((m) => <p key={m.id} className="msg">{m.text}<span className="sub">{m.from}, {m.time}</span></p>)}
     </section>
   )
 }
@@ -197,8 +238,12 @@ function Diary({ role }: { role: string }) {
   const [note, setNote] = useState('')
   const [comments, setComments] = useState<Record<number, string>>({})
   const [failed, setFailed] = useState('')
+  const [busy, setBusy] = useState(false)
+  const [sent, setSent] = useState(false)
   const { data, error } = useApi<Entry[]>(`/api/diary?v=${version}`)
   const officer = role === 'kn'
+  const [filter, setFilter] = useState<Entry['status']>('pending')
+  const shown = officer ? data?.filter((x) => x.status === filter) : data
 
   const send = (path: string, body: unknown, done?: () => void) =>
     post(path, body).then(
@@ -208,31 +253,48 @@ function Diary({ role }: { role: string }) {
 
   const add = (e: FormEvent) => {
     e.preventDefault()
-    if (note.trim()) send('/api/diary', { kind, note }, () => setNote(''))
+    if (!note.trim() || busy) return
+    setBusy(true)
+    setSent(false)
+    send('/api/diary', { kind, note }, () => { setNote(''); setSent(true) }).finally(() => setBusy(false))
   }
 
   return (
     <>
-      <Support officer={officer} />
+      {officer && (
+        <div className="counts" role="group" aria-label="Lọc nhật ký">
+          {([['pending', 'Chờ duyệt'], ['approved', 'Đã duyệt'], ['rejected', 'Cần sửa']] as const).map(([key, label]) => (
+            <button key={key} aria-pressed={filter === key} onClick={() => setFilter(key)}>
+              <b>{data ? data.filter((x) => x.status === key).length : '–'}</b>
+              {label}
+            </button>
+          ))}
+        </div>
+      )}
       {!officer && (
         <form className="card entry" onSubmit={add}>
           <h2>Hôm nay làm gì ở vườn?</h2>
-          <label>Việc
-            <select value={kind} onChange={(e) => setKind(e.target.value)}>
-              <option>Bón phân</option>
-              <option>Tưới nước</option>
-            </select>
-          </label>
+          <div className="two" role="group" aria-label="Việc đã làm">
+            {['Bón phân', 'Tưới nước'].map((k) => (
+              <button type="button" key={k} className={kind === k ? 'btn' : 'btn ghost'} aria-pressed={kind === k} onClick={() => setKind(k)}>
+                {kind === k && '✓ '}{k}
+              </button>
+            ))}
+          </div>
           <label>Làm cụ thể ra sao
-            <textarea required maxLength={300} rows={3} value={note} onChange={(e) => setNote(e.target.value)} placeholder="Ví dụ: bón 100 kg NPK, 20 kg vôi" />
+            <textarea required maxLength={300} rows={3} value={note} onChange={(e) => setNote(e.target.value)} placeholder={kind === 'Bón phân' ? 'Ví dụ: bón 100 kg NPK, 20 kg vôi' : 'Ví dụ: tưới 2 tiếng buổi sáng'} />
           </label>
-          <button className="btn">Gửi cho cán bộ xem</button>
+          <button className="btn" disabled={busy}>{busy ? 'Đang gửi…' : 'Gửi cho cán bộ xem'}</button>
+          {sent && <p role="status" className="state approved">✓ Đã gửi. Cán bộ sẽ xem.</p>}
         </form>
       )}
+      {!officer && <Support officer={false} />}
 
       {(failed || error) && <p role="alert">{failed || error}</p>}
-      {data?.length === 0 && <p className="sub">{officer ? 'Chưa có ghi chép nào cần xem.' : 'Bà con chưa ghi gì.'}</p>}
-      {data?.map((x) => (
+      {shown?.length === 0 && (officer
+        ? <section className="card empty"><h2>{filter === 'pending' ? '✓ Không còn gì chờ duyệt' : 'Chưa có ghi chép nào'}</h2><p className="sub">Nông hộ gửi nhật ký thì sẽ hiện ở đây.</p></section>
+        : <p className="sub">Bà con chưa ghi gì.</p>)}
+      {shown?.map((x) => (
         <article key={x.id} className="card">
           <p><b>{x.kind}</b> · <span className="sub">{x.time}</span></p>
           <p>{x.note}</p>
@@ -263,9 +325,21 @@ function Region() {
       {data.map((r) => (
         <section key={r.cluster} className="card">
           <h2>Vùng {r.cluster}: {CROPS[r.crop]}</h2>
-          <p className="sub">{r.stations} trạm trong vùng, số đo trung bình.</p>
-          <ul>{r.doses.map((d) => <li key={d.el}>{d.el}: nên bón khoảng {d.dose} kg/ha, tiết kiệm {d.saving}% so với tập quán</li>)}</ul>
-          <ul>{r.guards.map((g) => <li key={g}>{g}</li>)}</ul>
+          <p className="sub">Mức chung cho cả vùng, vườn nhà có thể khác. Lượng phân tính cho một héc-ta.</p>
+          <dl className="region-doses">
+            {r.doses.map((d) => (
+              <div key={d.el}>
+                <dt>{{ N: 'Đạm', P: 'Lân', K: 'Kali' }[d.el] ?? d.el}</dt>
+                <dd><b>{d.dose} kg</b><span className="sub">{d.saving >= 0 ? 'bớt' : 'thêm'} {Math.abs(d.saving)}%</span></dd>
+              </div>
+            ))}
+          </dl>
+          <h3>Nhớ trước khi bón</h3>
+          <ul className="remind">{r.guards.map((g) => <li key={g}>{g}</li>)}</ul>
+          <details className="why">
+            <summary>Xem số đo đất của vùng</summary>
+            <Gauges soil={r.soil} />
+          </details>
         </section>
       ))}
     </>
@@ -278,18 +352,17 @@ function Shell({ session, tab, setTab, tabs, title, count, onLogout, children }:
   return (
     <div className="farm">
       <div className="farm-body" key={tab}>
-        <div className="farm-top">
-          {title ? <h1 className="title">{title}</h1> : <span />}
-          <button className="btn ghost" onClick={onLogout}>Đăng xuất</button>
-        </div>
+        {title && <h1 className="title">{title}</h1>}
         <div className="stack">
           {children}
           <p className="sub foot">{session.name} · Số liệu trong bản demo là giả lập.</p>
+          <button className="btn ghost" onClick={() => confirm('Thoát khỏi app? Lần sau phải nhập lại mật khẩu.') && onLogout()}>Đăng xuất</button>
         </div>
       </div>
       <nav className="farm-tabs" aria-label="Chức năng">
         {tabs.map((key) => (
-          <button key={key} aria-current={tab === key ? 'page' : undefined} onClick={() => setTab(key)}>
+          <button key={key} aria-current={tab === key ? 'page' : undefined} onClick={() => setTab(key)}
+            aria-label={key === 'alerts' && count > 0 ? `Cảnh báo, ${count} mục` : undefined}>
             <span className="icon">
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d={ICON[key][1]} /></svg>
               {key === 'alerts' && count > 0 && <em>{count}</em>}
@@ -312,8 +385,10 @@ function Land({ session, onLogout }: { session: Session; onLogout: () => void })
 
   return (
     <Shell session={session} tab={tab} setTab={setTab} tabs={tabs} title={title} count={count} onLogout={onLogout}>
-      {error && <p role="alert">Chưa kết nối được máy chủ. Bật backend rồi tải lại trang nhé.</p>}
-      {garden && tab === 'garden' && <Home garden={garden} onDiary={() => setTab('diary')} onWhy={() => setTab('advice')} />}
+      {error && <p role="alert">Chưa lấy được số liệu. Bà con kiểm tra sóng điện thoại rồi thử lại.</p>}
+      {error && <button className="btn" onClick={() => location.reload()}>Thử lại</button>}
+      {!garden && !error && ['garden', 'alerts', 'advice'].includes(tab) && <p className="sub" role="status">Đang tải vườn…</p>}
+      {garden && tab === 'garden' && <Home garden={garden} onDiary={() => setTab('diary')} onWhy={() => setTab('advice')} onAlerts={() => setTab('alerts')} onRegion={() => setTab('region')} />}
       {garden && tab === 'alerts' && (
         <>
           {garden.alerts?.map((a) => (
@@ -333,9 +408,17 @@ function Land({ session, onLogout }: { session: Session; onLogout: () => void })
 // Cán bộ khuyến nông: thẩm định, nhắn hỗ trợ nông hộ và xem bảng khuyến cáo theo vùng.
 function Officer({ session, onLogout }: { session: Session; onLogout: () => void }) {
   const [tab, setTab] = useState<FarmTab>('diary')
+  const title = tab === 'diary' ? '' : tab === 'support' ? 'Nhắn nông hộ' : 'Khuyến cáo theo vùng'
   return (
-    <Shell session={session} tab={tab} setTab={setTab} tabs={TABS_BY_ROLE.kn} title={tab === 'diary' ? 'Thẩm định nhật ký' : ICON[tab][0]} count={0} onLogout={onLogout}>
-      {tab === 'diary' ? <Diary role={session.role} /> : <Region />}
+    <Shell session={session} tab={tab} setTab={setTab} tabs={TABS_BY_ROLE.kn} title={title} count={0} onLogout={onLogout}>
+      {tab === 'diary' && (
+        <>
+          <Hero title="Thẩm định nhật ký" line={session.name} />
+          <Diary role={session.role} />
+        </>
+      )}
+      {tab === 'support' && <Support officer />}
+      {tab === 'region' && <Region />}
     </Shell>
   )
 }

@@ -46,19 +46,21 @@ function WebApp({ session, onLogout }: { session: Session; onLogout: () => void 
             <button key={key} className="tab" aria-current={tab === key ? 'page' : undefined} onClick={() => setTab(key)}>{label}</button>
           ))}
         </nav>
-        <label className="picker">
-          Trạm
-          <select value={station.id} onChange={(e) => setStation(STATIONS.find((s) => s.id === e.target.value)!)}>
-            {STATIONS.map((s) => <option key={s.id} value={s.id}>{s.id} · {s.name} · {CROPS[s.crop]}</option>)}
-          </select>
-        </label>
+        {tab !== 'accounts' && tab !== 'export' && (
+          <label className="picker">
+            Đang xem trạm
+            <select value={station.id} onChange={(e) => setStation(STATIONS.find((s) => s.id === e.target.value)!)}>
+              {STATIONS.map((s) => <option key={s.id} value={s.id}>{s.id} · {s.name} · {CROPS[s.crop]}</option>)}
+            </select>
+          </label>
+        )}
         <span className="who">{session.name} <button className="tab" onClick={onLogout}>Đăng xuất</button></span>
       </header>
       <main>
-        {tab === 'map' && <MapView station={station} onSelect={setStation} onOpen={session.role === 'kn' ? setTab : undefined} />}
+        {tab === 'map' && <MapView station={station} onSelect={setStation} />}
         {tab === 'monitor' && <Monitor station={station} onSelect={setStation} />}
         {tab === 'advice' && <Advice station={station} />}
-        {tab === 'compare' && <Compare />}
+        {tab === 'compare' && <Compare station={station} />}
         {tab === 'accounts' && <Accounts />}
         {tab === 'export' && <Export />}
       </main>

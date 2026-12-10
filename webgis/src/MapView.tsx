@@ -46,10 +46,9 @@ function marker(map: maplibregl.Map, lngLat: [number, number], className: string
 interface Props {
   station: Station
   onSelect: (s: Station) => void
-  onOpen?: (tab: Tab) => void // bỏ trống khi vai trò không có trang khuyến nghị, quan trắc
 }
 
-export default function MapView({ station, onSelect, onOpen }: Props) {
+export default function MapView({ station, onSelect }: Props) {
   const box = useRef<HTMLDivElement>(null)
   const map = useRef<maplibregl.Map | null>(null)
   const pins = useRef<Record<string, HTMLElement>>({})
@@ -75,7 +74,7 @@ export default function MapView({ station, onSelect, onOpen }: Props) {
     for (const [name, lng, lat] of ISLANDS) marker(m, [lng, lat], 'island', name, name.replace('\n', ' '))
     for (const g of GATEWAYS) marker(m, [g.lng, g.lat], 'pin-gw', g.id, g.name)
     for (const s of STATIONS) {
-      pins.current[s.id] = marker(m, [s.lng, s.lat], `pin${s.danger ? ' pin-bad' : ''}`, s.id, `Trạm ${s.id}, ${s.name}`, () => onSelect(s))
+      pins.current[s.id] = marker(m, [s.lng, s.lat], `pin${s.danger ? ' pin-bad' : ''}`, s.id, `Trạm ${s.id}, ${s.name}${s.danger ? ', đang cần chú ý' : ''}`, () => onSelect(s))
     }
     marker(m, [107.66, 11.17], 'pin-exp', 'Vùng mở rộng Bình Thuận', 'Định hướng mở rộng: thêm 01 Gateway và cụm trạm')
     map.current = m
@@ -87,7 +86,10 @@ export default function MapView({ station, onSelect, onOpen }: Props) {
   }, [ready, layer, uncertainty])
 
   useEffect(() => {
-    for (const [id, el] of Object.entries(pins.current)) el.classList.toggle('pin-on', id === station.id)
+    for (const [id, el] of Object.entries(pins.current)) {
+      el.classList.toggle('pin-on', id === station.id)
+      el.setAttribute('aria-pressed', String(id === station.id))
+    }
   }, [station])
 
   const l = LAYERS.find((x) => x.key === layer)!
@@ -97,46 +99,42 @@ export default function MapView({ station, onSelect, onOpen }: Props) {
       <div className="map-wrap">
         <div ref={box} className="map" />
         <div className="legend">
-          <strong>{uncertainty ? `Độ bất định của ${l.label}` : `${l.label}${l.unit && ` (${l.unit})`}`}</strong>
+          <strong>{uncertainty ? `Độ tin cậy: ${l.name}` : `${l.name}${l.unit && ` (${l.unit})`}`}</strong>
           <span className="ramp" style={{ background: uncertainty ? 'linear-gradient(90deg,#fdf0e0,#e9a45c,#9a4d12)' : RAMP_CSS }} />
           <span className="ramp-ends">
-            <span>{uncertainty ? 'Thấp' : l.min}</span>
-            <span>{uncertainty ? 'Cao' : l.max}</span>
+            <span>{uncertainty ? 'Tin cậy cao' : l.min}</span>
+            <span>{uncertainty ? 'Tin cậy thấp' : l.max}</span>
           </span>
+          <span className="keys"><i className="dot-ok" />Trạm ổn <i className="dot-bad" />Cần chú ý</span>
         </div>
       </div>
 
       <aside className="side">
         <section className="panel">
-          <h2>Lớp dinh dưỡng đất</h2>
-          <div className="chips">
+          <h2>Bản đồ đang tô theo</h2>
+          <div className="chips" role="group" aria-label="Chỉ tiêu đất">
             {LAYERS.map((x) => (
-              <button key={x.key} className="chip" aria-pressed={x.key === layer} onClick={() => setLayer(x.key)}>{x.label}</button>
+              <button key={x.key} className="chip" aria-pressed={x.key === layer} onClick={() => setLayer(x.key)}>{x.name}</button>
             ))}
           </div>
           <label className="check">
             <input type="checkbox" checked={uncertainty} onChange={(e) => setUncertainty(e.target.checked)} />
-            Xem bản đồ độ bất định
+            Xem độ tin cậy của bản đồ (độ bất định)
           </label>
         </section>
 
         <section className="panel">
           <h2>{station.id} · {station.name}</h2>
           <p className="muted">Cụm {station.cluster} (GW{station.cluster}) · {CROPS[station.crop]}</p>
+          {station.danger && <p className="verdict stop">Trạm này đang cần chú ý.</p>}
           <dl className="values">
             {LAYERS.map((x) => (
               <div key={x.key} className={x.key === layer ? 'on' : ''}>
-                <dt>{x.label}</dt>
+                <dt>{x.name}</dt>
                 <dd>{station[x.key]} <small>{x.unit}</small></dd>
               </div>
             ))}
           </dl>
-          {onOpen && (
-            <div className="actions">
-              <button className="btn" onClick={() => onOpen('advice')}>Xem khuyến nghị bón</button>
-              <button className="btn ghost" onClick={() => onOpen('monitor')}>Xem quan trắc</button>
-            </div>
-          )}
         </section>
       </aside>
     </div>

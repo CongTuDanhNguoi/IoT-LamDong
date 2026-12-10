@@ -25,7 +25,7 @@
 .entry select {
   font: inherit;
   padding: 9px 10px;
-  border: 1px solid #b9c3b5;
+  border: 1.5px solid #75806d;
   border-radius: 8px;
   background: #fff;
   min-width: 0;
@@ -38,9 +38,40 @@
 .grid-form label, .panel > label { display: grid; gap: 6px; font-size: 14px; }
 .table { width: 100%; border-collapse: collapse; font-size: 14px; }
 .table th, .table td { text-align: left; padding: 8px 6px; border-bottom: 1px solid #e3e8e0; }
-.who { display: flex; gap: 8px; align-items: center; font-size: 14px; }
+.who { display: flex; gap: 8px; align-items: center; font-size: 14px; margin-left: auto; }
+.picker + .who { margin-left: 0; }
 .sat-note { margin: 0 0 8px; font-size: 13px; }
-.farm-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
 
 .table select { min-height: 44px; }
 .table caption { text-align: left; padding-bottom: 6px; }
+.login-card input, .login-card .btn, .login-card summary { min-height: 48px; }
+.login-card summary { display: flex; align-items: center; cursor: pointer; }
+.login-card label.show { display: flex; align-items: center; gap: 8px; min-height: 44px; }
+.login-card label.show input { width: 20px; min-height: 20px; }
+.demo button { min-height: 44px; }
+.login.app .login-card label, .login.app input, .login.app .btn { font-size: 18px; }
+.login.app .btn { min-height: 56px; background: #1d6b2f; border: 0; border-radius: 12px; color: #fff; font-weight: 600; }
+.panel > label.check { display: flex; }
+
+/* Máy tính: cả trang vừa một màn hình. Đầu trang một dòng, phần nội dung tự cuộn trong khung. */
+@media (min-width: 901px) {
+  #root { height: 100vh; }
+  header { flex-wrap: nowrap; gap: 8px 20px; padding: 10px 20px; }
+  header h1 { font-size: 17px; white-space: nowrap; }
+  .picker select { max-width: 280px; }
+  .picker { white-space: nowrap; }
+  .who { white-space: nowrap; }
+  main { flex: 1; min-height: 0; overflow: auto; display: flex; flex-direction: column; padding: 16px 20px; }
+  main > .split { flex: 1; min-height: 0; }
+  main > .split > .side { min-height: 0; }
+  main > .split > .side > .panel { display: flex; flex-direction: column; min-height: 0; }
+  .map-wrap { height: 100%; min-height: 0; }
+  .alerts { flex: 1; min-height: 0; max-height: none; overflow: auto; }
+  main > .split > .main-panel { min-height: 0; overflow: auto; }
+  footer { padding: 6px 20px; font-size: 12px; }
+}
+@media (min-width: 901px) {
+  .picker select { max-width: 220px; }
+  .chart { width: auto; max-width: 100%; max-height: 40vh; margin: 0 auto; display: block; }
+  .tab { padding: 8px 10px; }
+}

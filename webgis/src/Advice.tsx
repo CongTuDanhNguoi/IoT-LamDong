@@ -17,13 +17,33 @@ export default function Advice({ station, plain = false }: { station: Station; p
   const { doses, guards } = data
   const d = doses.find((x) => x.el === el)!
   const biggest = Math.max(...d.parts.map((p) => Math.abs(p.value)), 1)
+  const blocked = guards.filter((g) => !g.ok).length
+  const nutrient = NAMES[d.el].split(' ')[0].toLowerCase()
+  const why = (
+    <>
+      <p className="muted">Thanh xanh: làm tăng lượng phân. Thanh cam: làm giảm.</p>
+      <div className="shap">
+        <div className="shap-row total"><span>{t('Liều ban đầu', 'Mức tính ban đầu')}</span><span /><b>{d.base.toFixed(1)}</b></div>
+        {d.parts.map((p) => (
+          <div className="shap-row" key={p.label}>
+            <span>{p.label === 'Rào chắn nông học' ? t(p.label, 'Giới hạn an toàn') : p.label}</span>
+            <span className="track">
+              <i className={p.value < 0 ? 'neg' : 'pos'} style={{ width: `${Math.abs(p.value) / biggest * 50}%` }} />
+            </span>
+            <b>{signed(p.value)}</b>
+          </div>
+        ))}
+        <div className="shap-row total"><span>{t('Liều đề xuất', 'Mức nên bón')}</span><span /><b>{d.dose.toFixed(1)}</b></div>
+      </div>
+    </>
+  )
 
   return (
     <div className="split">
       <section className="panel main-panel">
         <h2>{t(`Liều bón cho ${CROPS[station.crop].toLowerCase()} tại ${station.name}`, `Lượng phân nên bón cho ${CROPS[station.crop].toLowerCase()}`)}</h2>
         <div className="toolbar">
-          <div className="chips">
+          <div className="chips" role="group" aria-label="Giai đoạn cây">
             {STAGES.map((s) => (
               <button key={s.key} className="chip" aria-pressed={s.key === stage} onClick={() => setStage(s.key)}>{s.label}</button>
             ))}
@@ -35,30 +55,27 @@ export default function Advice({ station, plain = false }: { station: Station; p
             <button key={x.el} className="dose" aria-pressed={x.el === el} onClick={() => setEl(x.el)}>
               <span>{NAMES[x.el]}</span>
               <b>{x.dose.toFixed(0)} <small>kg/ha</small></b>
-              <span className="save">{t('giảm', 'bớt')} {(x.saving * 100).toFixed(0)}% so với {x.practice.toFixed(0)}{t('', ' hay bón')}</span>
+              <span className="save">{x.saving >= 0 ? t('giảm', 'bớt') : t('tăng', 'thêm')} {Math.abs(x.saving * 100).toFixed(0)}% so với {x.practice.toFixed(0)}{t(' kg đang bón', ' hay bón')}</span>
             </button>
           ))}
         </div>
 
-        <h3>{t(`Vì sao là ${d.dose.toFixed(0)} kg ${NAMES[d.el].split(' ')[0].toLowerCase()} (${d.el})? (SHAP)`, `Vì sao nên bón ${d.dose.toFixed(0)} kg ${NAMES[d.el].split(' ')[0].toLowerCase()} (SHAP)`)}</h3>
-        <div className="shap">
-          <div className="shap-row total"><span>{t('Liều nền', 'Mức tính ban đầu')}</span><span /><b>{d.base.toFixed(1)}</b></div>
-          {d.parts.map((p) => (
-            <div className="shap-row" key={p.label}>
-              <span>{p.label === 'Rào chắn nông học' ? t(p.label, 'Giới hạn an toàn') : p.label}</span>
-              <span className="track">
-                <i className={p.value < 0 ? 'neg' : 'pos'} style={{ width: `${Math.abs(p.value) / biggest * 50}%` }} />
-              </span>
-              <b>{signed(p.value)}</b>
-            </div>
-          ))}
-          <div className="shap-row total"><span>{t('Liều đề xuất', 'Mức nên bón')}</span><span /><b>{d.dose.toFixed(1)}</b></div>
-        </div>
+        {plain ? (
+          <details className="why">
+            <summary>Xem vì sao nên bón {d.dose.toFixed(0)} kg {nutrient}</summary>
+            {why}
+          </details>
+        ) : (
+          <>
+            <h3>Vì sao đề xuất {d.dose.toFixed(0)} kg {nutrient}? (giải thích SHAP)</h3>
+            {why}
+          </>
+        )}
       </section>
 
-      <aside className="side">
+      <aside className={plain && blocked ? 'side first' : 'side'}>
         <section className="panel">
-          <h2>{t('Rào chắn nông học', 'Kiểm tra an toàn trước khi bón')}</h2>
+          <h2>{t('Kiểm tra an toàn (rào chắn nông học)', 'Kiểm tra an toàn trước khi bón')}</h2>
           <ul className="guards">
             {guards.map((g) => (
               <li key={g.text} className={g.ok ? 'ok' : 'stop'}>

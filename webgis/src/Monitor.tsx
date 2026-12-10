@@ -45,8 +45,8 @@ function Chart({ values, metric, back, onPick }: { values: number[]; metric: Met
         <text x={W - PAD.r} y={H - 6} textAnchor="end">{dayLabel(0)}</text>
       </svg>
       <label className="day">
-        Xem cảnh báo ngày <b>{dayLabel(back)}</b>
-        <input type="range" min="0" max={values.length - 1} value={picked}
+        Kéo để xem lại ngày trước: <b>{dayLabel(back)}</b>
+        <input type="range" aria-valuetext={dayLabel(back)} min="0" max={values.length - 1} value={picked}
           onChange={(e) => onPick(values.length - 1 - Number(e.target.value))} />
       </label>
     </>
@@ -60,13 +60,14 @@ export default function Monitor({ station, onSelect }: { station: Station; onSel
   const back = Math.min(pickedBack, days - 1)
   const metric = METRICS.find((m) => m.key === metricKey)!
   const { data: values, error } = useApi<number[]>(`/api/stations/${station.id}/series?metric=${metricKey}&days=${days}`)
-  const all = useApi<Alert[]>(`/api/alerts?back=${back}&days=${days}`).data ?? []
+  const alerts = useApi<Alert[]>(`/api/alerts?back=${back}&days=${days}`)
+  const all = alerts.data ?? []
 
   return (
-    <div className="split">
+    <div className="split alerts-first">
       <section className="panel main-panel">
         <h2>Chuỗi đo tại {station.id} · {station.name}</h2>
-        <p className="muted">Giá trị sau hiệu chuẩn Sensor-to-Lab. Vùng xanh là ngưỡng thích hợp.</p>
+        <p className="muted">Vùng xanh là mức tốt cho cây. Đường ra ngoài vùng xanh là cần chú ý. Số đã hiệu chuẩn Sensor-to-Lab.</p>
         <div className="toolbar">
           <div className="chips">
             {METRICS.map((m) => (
@@ -85,14 +86,14 @@ export default function Monitor({ station, onSelect }: { station: Station; onSel
 
       <aside className="side">
         <section className="panel">
-          <h2>Cảnh báo vùng rễ ({all.length})</h2>
-          <p className="muted">Ngày {dayLabel(back)}</p>
+          <h2>Cảnh báo vùng rễ{alerts.data && ` (${all.length})`}</h2>
+          <p className="muted">Bấm vào cảnh báo để xem biểu đồ.</p>
           <ul className="alerts">
             {all.map((a) => {
               const original = STATIONS.find((s) => s.id === a.stationId)!
               return (
               <li key={a.stationId + a.metric}>
-                <button className={`alert ${a.level}`} onClick={() => { onSelect(original); setMetric(a.metric) }}>
+                <button className={`alert ${a.level}`} aria-current={a.stationId === station.id && a.metric === metricKey} onClick={() => { onSelect(original); setMetric(a.metric) }}>
                   <b>{a.level === 'danger' ? 'Nguy cơ' : 'Chú ý'} · {a.stationId} {a.stationName}</b>
                   <span>{a.text}</span>
                   <small>Vượt ngưỡng {a.badDays}/{days} ngày qua</small>
@@ -100,7 +101,9 @@ export default function Monitor({ station, onSelect }: { station: Station; onSel
               </li>
               )
             })}
-            {!all.length && <li className="muted">Không có cảnh báo trong ngày này.</li>}
+            {alerts.error ? <li role="alert">Không tải được cảnh báo. Hãy tải lại trang.</li>
+              : !alerts.data ? <li className="muted">Đang tải cảnh báo…</li>
+              : !all.length && <li className="muted">Không có cảnh báo trong ngày này.</li>}
           </ul>
         </section>
       </aside>
